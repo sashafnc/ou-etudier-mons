@@ -120,7 +120,7 @@
       "samedi": null,
       "dimanche": null
     },
-    "photo": null,
+    "photo": "bibliotheque-de-la-faculte-architecture-urbanisme.webp",
     "verifie_le": "2026-12-14",
     "source": "https://web.umons.ac.be/bibliotheques/implantationshoraires-et-contacts/",
     "remarque": "Horaires appliqués depuis le 1er décembre 2026"
@@ -158,7 +158,7 @@
       ],
       "dimanche": null
     },
-    "photo": null,
+    "photo": "l-ile-aux-livres-mons.webp",
     "verifie_le": "2026-12-14",
     "source": "https://www.mons.be/fr/que-faire-a-mons/culture-et-tourisme/bibliotheques-communales/implantations/mons-lile-aux-livres",
     "remarque": "Le portail provincial indique 17:00 le mardi et le vendredi"
@@ -190,7 +190,7 @@
       "samedi": null,
       "dimanche": null
     },
-    "photo": null,
+    "photo": "bibliotheque-centrale-umons.webp",
     "verifie_le": "2026-12-14",
     "source": "https://web.umons.ac.be/bibliotheques/implantationshoraires-et-contacts/",
     "remarque": "À confirmer : la page UMONS semble indiquer aussi le mardi 08:30-17:00, lundi et vendredi sur rendez-vous"
@@ -271,7 +271,7 @@
       ],
       "dimanche": null
     },
-    "photo": null,
+    "photo": "bibliotheque-bims-fucam-mons.webp",
     "verifie_le": "2026-12-14",
     "source": "https://affluences.com/fr/sites/uclouvain",
     "remarque": "75 places. Horaires relevés semaine du 9 novembre ; mercredi inconnu"
@@ -312,7 +312,7 @@
       "samedi": null,
       "dimanche": null
     },
-    "photo": null,
+    "photo": "bibliotheque-heph-concordet.webp",
     "verifie_le": "2026-12-14",
     "source": "https://docpro.hainaut.be/condorcet-mons",
     "remarque": null
@@ -353,7 +353,7 @@
       "samedi": null,
       "dimanche": null
     },
-    "photo": null,
+    "photo": "bibliotheque-heh-campus-social-mons.webp",
     "verifie_le": null,
     "source": "https://www.heh.be/article-493-bibliotheque",
     "remarque": "Page non datée : horaires à confirmer",
@@ -409,7 +409,7 @@
       "samedi": null,
       "dimanche": null
     },
-    "photo": null,
+    "photo": "bibliotheque-heh-campus-technique-mons.webp",
     "verifie_le": null,
     "source": "https://www.heh.be/article-467-service-bibliotheque",
     "remarque": "Page non datée, et Google indique une ouverture le mardi : à confirmer",
@@ -468,7 +468,7 @@
       "samedi": null,
       "dimanche": null
     },
-    "photo": null,
+    "photo": "bibliotheque-heh-campus-pedagogique-mons.webp",
     "verifie_le": null,
     "source": "https://www.heh.be/article-201-la-bibliotheque-du-departement-des-sciences-de-l-education-et-enseignement-de-mons",
     "remarque": "Page non datée",
