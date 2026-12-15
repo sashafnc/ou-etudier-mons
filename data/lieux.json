@@ -1,0 +1,140 @@
+[
+  {
+    "id": 1,
+    "nom": "Bibliothèque du Parc - Université de Mons",
+    "adresse": "Rue du Rossignol 3, 7000 Mons",
+    "lat": 50.45863306044754,
+    "lng": 3.953435952482519,
+    "calme": true,
+    "prises": true,
+    "wifi": true,
+    "umons": true,
+    "acces": "carte étudiante UMONS",
+    "horaires": {
+      "lundi": ["08:00", "22:00"],
+      "mardi": ["08:00", "22:00"],
+      "mercredi": ["08:00", "22:00"],
+      "jeudi": ["08:00", "22:00"],
+      "vendredi": ["08:00", "22:00"],
+      "samedi": ["10:00", "16:00"],
+      "dimanche": null
+    },
+    "photo": "bibliotheque-du-parc-umons.jpg",
+    "verifie_le": "2026-12-14"
+  },
+  {
+    "id": 2,
+    "nom": "Bibliothèque de la Faculté Polytechnique - Université de Mons",
+    "adresse": "Rue de Houdain 9, 7000 Mons",
+    "lat": 50.4522926,
+    "lng": 3.9537295,
+    "calme": true,
+    "prises": true,
+    "wifi": true,
+    "umons": true,
+    "acces": "étudiants / public selon règlement",
+    "horaires": {
+      "lundi": ["08:00", "17:00"],
+      "mardi": ["08:00", "17:00"],
+      "mercredi": ["08:00", "17:00"],
+      "jeudi": ["08:00", "18:00"],
+      "vendredi": ["08:00", "16:30"],
+      "samedi": null,
+      "dimanche": null
+    },
+    "photo": "bibliotheque-de-la-faculte-polytechnique.jpg",
+    "verifie_le": "2026-12-14"
+  },
+  {
+    "id": 3,
+    "nom": "Bibliothèque de la Faculté d'Architecture et Urbanisme - Université de Mons",
+    "adresse": "Boulevard Dolez 31, 7000 Mons",
+    "lat": 50.45165,
+    "lng": 3.95962,
+    "calme": true,
+    "prises": true,
+    "wifi": true,
+    "umons": true,
+    "acces": "étudiants / public selon règlement",
+    "horaires": {
+      "lundi": ["08:00", "16:30"],
+      "mardi": ["08:00", "16:30"],
+      "mercredi": ["08:00", "16:30"],
+      "jeudi": ["08:00", "16:30"],
+      "vendredi": ["08:00", "16:00"],
+      "samedi": null,
+      "dimanche": null
+    },
+    "photo": null,
+    "verifie_le": "2026-12-14"
+  },
+  {
+    "id": 4,
+    "nom": "L'île aux livres - Bibliothèque de Mons",
+    "adresse": "Rue de la Seuwe 7, 7000 Mons",
+    "lat": 50.4555,
+    "lng": 3.9515,
+    "calme": true,
+    "prises": false,
+    "wifi": false,
+    "umons": false,
+    "acces": "bibliothèque communale",
+    "horaires": {
+      "lundi": null,
+      "mardi": ["10:00", "18:00"],
+      "mercredi": ["10:00", "18:00"],
+      "jeudi": null,
+      "vendredi": ["10:00", "18:00"],
+      "samedi": ["10:00", "16:00"],
+      "dimanche": null
+    },
+    "photo": null,
+    "verifie_le": "2026-12-14"
+  },
+  {
+    "id": 5,
+    "nom": "Bibliothèque Centrale - Université de Mons",
+    "adresse": "Rue Marguerite Bervoets 2, 7000 Mons",
+    "lat": 50.4575,
+    "lng": 3.9545,
+    "calme": true,
+    "prises": true,
+    "wifi": true,
+    "umons": true,
+    "acces": "carte étudiante / lecteur",
+    "horaires": {
+      "lundi": null,
+      "mardi": null,
+      "mercredi": ["08:30", "17:00"],
+      "jeudi": ["08:30", "17:00"],
+      "vendredi": null,
+      "samedi": null,
+      "dimanche": null
+    },
+    "photo": null,
+    "verifie_le": "2026-12-14"
+  },
+  {
+    "id": 6,
+    "nom": "Centre de documentation du Campus de Mons - HELHa",
+    "adresse": "Chaussée de Binche 159, 7000 Mons",
+    "lat": 50.4525,
+    "lng": 3.9865,
+    "calme": true,
+    "prises": true,
+    "wifi": true,
+    "umons": false,
+    "acces": "public - wifi pour étudiants",
+    "horaires": {
+      "lundi": ["08:00", "18:00"],
+      "mardi": ["08:00", "18:00"],
+      "mercredi": ["08:00", "18:00"],
+      "jeudi": ["08:00", "18:00"],
+      "vendredi": ["08:00", "17:00"],
+      "samedi": null,
+      "dimanche": null
+    },
+    "photo": "centres-de-documentation-ludotheques-helha.jpg",
+    "verifie_le": "2026-12-14"
+  }
+]

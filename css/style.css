@@ -1,0 +1,728 @@
+@import url("https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap");
+
+/* ===== Palette existante ===== */
+:root {
+    --bleu: #397b9b;
+    --turquoise: #78bdb4;
+    --corail: #d77b63;
+
+    --bleu-fonce: #285d78;
+    --bleu-clair: #edf3f5;
+    --turquoise-clair: #edf5f3;
+    --corail-clair: #f8efec;
+
+    --texte: #292d31;
+    --texte-doux: #70777d;
+    --bordure: #e0e3e5;
+    --fond: #fafafa;
+    --blanc: #ffffff;
+
+    --rayon: 0.7rem;
+    --ombre-carte: 0 3px 12px rgba(22, 24, 29, 0.06);
+}
+
+/* ===== Base ===== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    min-width: 320px;
+    scroll-behavior: smooth;
+    touch-action: manipulation;
+}
+
+body {
+    margin: 0;
+    background: var(--fond);
+    color: var(--texte);
+    font-family: "Lato", Arial, Helvetica, sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+    outline: 3px solid var(--turquoise);
+    outline-offset: 3px;
+}
+
+/* ===== En-tête ===== */
+#head {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 1.35rem 1.25rem 1.4rem;
+    background: var(--bleu);
+    color: var(--blanc);
+}
+
+/* Ronds décoratifs conservés */
+#head::before,
+#head::after {
+    position: absolute;
+    z-index: -1;
+    content: "";
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+#head::before {
+    top: -3.1rem;
+    right: -1.8rem;
+    width: 10rem;
+    height: 10rem;
+    background: var(--turquoise);
+    opacity: 0.88;
+}
+
+#head::after {
+    top: 2.1rem;
+    right: 5.4rem;
+    width: 4.5rem;
+    height: 4.5rem;
+    background: var(--corail);
+}
+
+#head h1 {
+    position: relative;
+    margin: 0 0 1rem;
+    font-family: "Lato", Arial, Helvetica, sans-serif;
+    font-size: 1.55rem;
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    line-height: 1.12;
+}
+
+#head #amons {
+    display: inline-block;
+    margin-top: 0.12rem;
+    font-size: 2.6rem;
+    font-weight: 700;
+    letter-spacing: -0.055em;
+    line-height: 1;
+}
+
+#head input[type="search"] {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 0.7rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 0.55rem;
+    background: var(--blanc);
+    color: var(--texte);
+    font-size: 0.98rem;
+    box-shadow: 0 2px 8px rgba(22, 24, 29, 0.08);
+}
+
+#head input[type="search"]::placeholder {
+    color: var(--texte-doux);
+    opacity: 1;
+}
+
+#head input[type="search"]:focus-visible {
+    outline-color: var(--turquoise);
+}
+
+/* ===== Filtres ===== */
+#filtres {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.85rem 1.25rem;
+    overflow-x: auto;
+    background: var(--fond);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+#filtres::-webkit-scrollbar {
+    display: none;
+}
+
+#filtres button {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 40px;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--bordure);
+    border-radius: 999px;
+    background: var(--blanc);
+    color: var(--texte);
+    font-size: 0.9rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+        background-color 160ms ease,
+        border-color 160ms ease,
+        color 160ms ease,
+        transform 160ms ease;
+}
+
+#filtres button:hover {
+    border-color: var(--bleu);
+    background: var(--bleu-clair);
+}
+
+#filtres button:active {
+    transform: scale(0.97);
+}
+
+#filtres button[data-filtre="ouvert"]::before {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--bleu);
+    content: "";
+}
+
+#filtres button[aria-pressed="true"] {
+    border-color: var(--bleu);
+    background: var(--bleu);
+    color: var(--blanc);
+}
+
+#filtres button[data-filtre="ouvert"][aria-pressed="true"]::before {
+    background: var(--blanc);
+}
+
+/* ===== Carte ===== */
+#carte {
+    z-index: 1;
+    width: 100%;
+    height: clamp(280px, 43svh, 470px);
+    border-block: 1px solid var(--bordure);
+    background: var(--bleu-clair);
+}
+
+/* Contrôles Leaflet */
+#carte .leaflet-control-zoom {
+    overflow: hidden;
+    border: 1px solid var(--bordure);
+    border-radius: 0.55rem;
+    box-shadow: 0 2px 8px rgba(22, 24, 29, 0.12);
+}
+
+#carte .leaflet-control-zoom a {
+    color: var(--bleu-fonce);
+}
+
+#carte .leaflet-control-attribution {
+    font-size: 0.68rem;
+}
+
+/* ===== Liste des lieux ===== */
+#liste-lieux {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 1rem 1rem 6rem;
+}
+
+#titre-liste {
+    margin: 0 0 0.15rem;
+    color: var(--texte-doux);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+#liste-lieux ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#liste-lieux ul > li {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    min-width: 0;
+    padding: 0.75rem;
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    background: var(--blanc);
+    box-shadow: var(--ombre-carte);
+    transition:
+        border-color 160ms ease,
+        transform 160ms ease,
+        box-shadow 160ms ease;
+}
+
+#liste-lieux ul > li:hover {
+    transform: translateY(-2px);
+    border-color: #c5d5dc;
+    box-shadow: 0 7px 18px rgba(22, 24, 29, 0.09);
+}
+
+#liste-lieux li img {
+    flex: 0 0 76px;
+    width: 76px;
+    height: 76px;
+    border-radius: 0.5rem;
+    background: var(--bleu-clair);
+    object-fit: cover;
+}
+
+#liste-lieux li > div {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+#liste-lieux li h3,
+#liste-lieux li p {
+    margin: 0;
+}
+
+#liste-lieux li h3 {
+    margin-bottom: 0.18rem;
+    color: var(--texte);
+    font-size: 1rem;
+    font-weight: 900;
+    line-height: 1.3;
+}
+
+#liste-lieux li p {
+    color: var(--texte-doux);
+    font-size: 0.88rem;
+}
+
+#liste-lieux li p + p {
+    margin-top: 0.18rem;
+}
+
+/* ===== Bouton d’ajout ===== */
+#btn-ajouter {
+    position: fixed;
+    z-index: 1000;
+    right: calc(1rem + env(safe-area-inset-right));
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    padding: 0 0 0.2rem;
+    border: 2px solid var(--blanc);
+    border-radius: 50%;
+    background: var(--corail);
+    color: var(--blanc);
+    font-size: 2.2rem;
+    font-weight: 400;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 5px 16px rgba(22, 24, 29, 0.2);
+    transition:
+        background-color 160ms ease,
+        transform 160ms ease,
+        box-shadow 160ms ease;
+}
+
+#btn-ajouter:hover {
+    transform: translateY(-2px);
+    background: var(--bleu-fonce);
+    box-shadow: 0 8px 20px rgba(22, 24, 29, 0.24);
+}
+
+#btn-ajouter:active {
+    transform: scale(0.95);
+}
+
+/* ===== Modale ===== */
+#modal-ajouter-lieu {
+    width: min(92vw, 460px);
+    max-width: 100%;
+    max-height: min(90svh, 820px);
+    margin: auto;
+    padding: 0;
+    overflow-y: auto;
+    border: 1px solid var(--bordure);
+    border-radius: 0.85rem;
+    background: var(--blanc);
+    color: var(--texte);
+    box-shadow: 0 18px 55px rgba(22, 24, 29, 0.2);
+    overscroll-behavior: contain;
+}
+
+#modal-ajouter-lieu::backdrop {
+    background: rgba(22, 24, 29, 0.56);
+}
+
+#form-ajouter-lieu {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.25rem;
+}
+
+.modal-entete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.modal-entete h2 {
+    margin: 0;
+    color: var(--bleu-fonce);
+    font-family: "Lato", Arial, Helvetica, sans-serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+}
+
+#btn-fermer-modal {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--fond);
+    color: var(--texte);
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+#btn-fermer-modal:hover {
+    background: var(--bleu-clair);
+}
+
+#form-ajouter-lieu > label,
+.coords-ligne > label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    min-width: 0;
+    color: var(--texte);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.coords-ligne > label {
+    text-align: left;
+}
+
+#form-ajouter-lieu input[type="text"],
+#form-ajouter-lieu input[type="number"] {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--bordure);
+    border-radius: 0.45rem;
+    background: var(--blanc);
+    color: var(--texte);
+    font-size: 0.95rem;
+}
+
+#form-ajouter-lieu input::placeholder {
+    color: #92999e;
+}
+
+#form-ajouter-lieu input:focus-visible,
+#form-ajouter-lieu button:focus-visible {
+    outline-color: var(--turquoise);
+}
+
+.modal-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 1rem;
+    margin: 0;
+    padding: 0.85rem;
+    border: 1px solid var(--bordure);
+    border-radius: 0.5rem;
+    background: var(--fond);
+}
+
+.modal-options legend {
+    padding: 0 0.35rem;
+    color: var(--texte-doux);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.modal-options label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--texte);
+    font-size: 0.9rem;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.modal-options input {
+    accent-color: var(--bleu);
+}
+
+/* Fieldset spécifique aux coordonnées */
+.modal-coords {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.7rem;
+}
+
+.coords-ligne {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+}
+
+.ou-separateur {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--texte-doux);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.ou-separateur::before,
+.ou-separateur::after {
+    flex: 1;
+    height: 1px;
+    background: var(--bordure);
+    content: "";
+}
+
+.btn-pleine-large {
+    width: 100%;
+    min-height: 42px;
+    border-radius: 0.45rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-secondaire,
+.btn-primaire {
+    min-height: 42px;
+    padding: 0.55rem 1rem;
+    border-radius: 0.45rem;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.btn-secondaire {
+    border: 1px solid var(--bordure);
+    background: var(--blanc);
+    color: var(--texte);
+}
+
+.btn-secondaire:hover {
+    border-color: var(--bleu);
+    background: var(--bleu-clair);
+}
+
+.btn-primaire {
+    border: 1px solid var(--bleu);
+    background: var(--bleu);
+    color: var(--blanc);
+}
+
+.btn-primaire:hover {
+    border-color: var(--bleu-fonce);
+    background: var(--bleu-fonce);
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.65rem;
+    margin-top: 0.2rem;
+}
+
+/* Bandeau affiché pendant le placement sur la carte */
+.banniere-placement {
+    position: fixed;
+    z-index: 1200;
+    top: calc(1rem + env(safe-area-inset-top));
+    left: 50%;
+    width: max-content;
+    max-width: calc(100vw - 2rem);
+    padding: 0.7rem 1rem;
+    transform: translateX(-50%);
+    border-radius: 0.5rem;
+    background: var(--bleu-fonce);
+    color: var(--blanc);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(22, 24, 29, 0.2);
+}
+
+/* ===== Version PC ===== */
+@media (min-width: 820px) {
+    body {
+        display: grid;
+        grid-template-columns: clamp(340px, 34vw, 440px) minmax(0, 1fr);
+        grid-template-rows: auto auto minmax(0, 1fr);
+        width: 100%;
+        height: 100svh;
+        min-height: 560px;
+        overflow: hidden;
+    }
+
+    #head {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        min-height: 88px;
+        padding: 0.9rem 2rem;
+    }
+
+    #head::before {
+        top: -4.2rem;
+        right: -1.6rem;
+        width: 12rem;
+        height: 12rem;
+    }
+
+    #head::after {
+        top: 1.7rem;
+        right: 7.5rem;
+        width: 4rem;
+        height: 4rem;
+    }
+
+    #head h1 {
+        flex: 0 0 auto;
+        margin: 0;
+        font-size: 1.1rem;
+        letter-spacing: -0.02em;
+        line-height: 1;
+    }
+
+    #head h1 br {
+        display: none;
+    }
+
+    #head #amons {
+        margin: 0 0 0 0.2rem;
+        font-size: 1.55rem;
+        letter-spacing: -0.045em;
+    }
+
+    #head input[type="search"] {
+        flex: 0 1 430px;
+        width: auto;
+        min-height: 44px;
+        margin-left: 0.5rem;
+    }
+
+    #filtres {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        gap: 0.6rem;
+        min-height: 60px;
+        padding: 0.65rem 2rem;
+        border-bottom: 1px solid var(--bordure);
+        background: var(--blanc);
+        overflow: visible;
+    }
+
+    #carte {
+        grid-column: 2;
+        grid-row: 3;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        border: 0;
+        border-left: 1px solid var(--bordure);
+    }
+
+    #liste-lieux {
+        grid-column: 1;
+        grid-row: 3;
+        min-height: 0;
+        gap: 0.8rem;
+        padding: 1.1rem;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    #liste-lieux ul > li {
+        gap: 0.8rem;
+        padding: 0.7rem;
+    }
+
+    #liste-lieux li img {
+        flex-basis: 68px;
+        width: 68px;
+        height: 68px;
+    }
+
+    #btn-ajouter {
+        right: calc(1.75rem + env(safe-area-inset-right));
+        bottom: calc(1.5rem + env(safe-area-inset-bottom));
+        width: 60px;
+        height: 60px;
+    }
+}
+
+/* Petits écrans : modale et coordonnées plus compactes */
+@media (max-width: 380px) {
+    #head {
+        padding-inline: 1rem;
+    }
+
+    #head #amons {
+        font-size: 2.35rem;
+    }
+
+    #filtres {
+        padding-inline: 1rem;
+    }
+
+    #liste-lieux {
+        padding-inline: 0.75rem;
+    }
+
+    #form-ajouter-lieu {
+        padding: 1rem;
+    }
+
+    .coords-ligne {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Respecte les préférences de mouvement */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

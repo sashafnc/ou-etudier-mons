@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+	<link rel="stylesheet" href="css/style.css" />+
+	<title>Où étudier à Mons : bibliothèques, cafés et coworkings</title>
+	<meta name="description" content="Carte des lieux pour étudier à Mons : bibliothèques, cafés, coworkings. Filtre par horaires, wifi, calme et prises.">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="Où étudier à Mons">
+	<meta property="og:description" content="Bibliothèques, cafés et coworkings : trouve où réviser à Mons, avec horaires, wifi, prises et calme.">
+	<meta property="og:url" content="https://ou-etudier-a-mons/">
+	<meta property="og:image" content="https://ou-etudier-a-mons/images/partage.jpg">
+	<meta property="og:locale" content="fr_BE">
+	<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body>
+	<div id="head">
+		<h1>Où étudier<br><span id="amons">à Mons</span></h1>
+		<input type="search" id="searchLieu" aria-label="Chercher un lieu" placeholder="Chercher un lieu ou un quartier">
+	</div>
+	<div id="filtres">
+		<button type="button" data-filtre="ouvert" aria-pressed="false">Ouvert</button>
+		<button type="button" data-filtre="wifi" aria-pressed="false">Wifi</button>
+		<button type="button" data-filtre="calme" aria-pressed="false">Calme</button>
+		<button type="button" data-filtre="prises" aria-pressed="false">Prises</button>
+		<button type="button" data-filtre="umons" aria-pressed="false">UMONS</button>
+	</div>
+
+	<div id="carte"></div>
+	<section id="liste-lieux">
+	</section>
+
+	<button type="button" id="btn-ajouter" aria-label="Ajouter un lieu">+</button>
+
+	<dialog id="modal-ajouter-lieu" aria-labelledby="titre-modal-lieu">
+		<form id="form-ajouter-lieu" method="dialog">
+			<div class="modal-entete">
+				<h2 id="titre-modal-lieu">Ajouter un lieu</h2>
+				<button type="button" id="btn-fermer-modal" aria-label="Fermer">✕</button>
+			</div>
+
+			<label>
+				Nom du lieu *
+				<input type="text" name="nom" required placeholder="Ex. Bibliothèque centrale">
+			</label>
+
+			<label>
+				Adresse *
+				<input type="text" name="quartier" required placeholder="Ex. Rue d'Havré 35, 7000 Mons">
+			</label>
+
+			<fieldset class="modal-options">
+				<legend>Critères disponibles</legend>
+				<label><input type="checkbox" name="wifi"> Wifi</label>
+				<label><input type="checkbox" name="calme"> Calme</label>
+				<label><input type="checkbox" name="prises"> Prises</label>
+				<label><input type="checkbox" name="umons"> UMONS</label>
+			</fieldset>
+
+			<label>
+				Remarque ou lien
+				<input type="text" name="remarque" placeholder="Ex. Que pour étudiants de l'UMONS">
+			</label>
+
+			<div class="modal-actions">
+				<button type="button" id="btn-annuler-modal" class="btn-secondaire">Annuler</button>
+				<button type="submit" class="btn-primaire">Enregistrer</button>
+			</div>
+			<input type="text" name="site-web" hidden>
+		</form>
+	</dialog>
+
+	<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+	<script type="module" src="js/main.js"></script>
+</body>
+</html>
