@@ -32,16 +32,13 @@
         "08:00",
         "22:00"
       ],
-      "samedi": [
-        "10:00",
-        "16:00"
-      ],
+      "samedi": null,
       "dimanche": null
     },
     "photo": "bibliotheque-du-parc-umons.webp",
-    "verifie_le": "2026-12-14",
-    "source": "https://web.umons.ac.be/bibliotheques/",
-    "remarque": "Fermetures possibles pendant le blocus de Noël : à vérifier"
+    "verifie_le": "2026-12-15",
+    "source": "https://web.umons.ac.be/bibliotheques/implantationshoraires-et-contacts/",
+    "remarque": "La page officielle affiche 08:00-22:00 pour les dates consultées, mais utilise un horaire sélectionnable par date plutôt qu'un tableau hebdomadaire fixe. Horaire du samedi non confirmé. Les collections thématiques (droit, sciences humaines, linguistique, sciences/médecine) ont été regroupées au Couvent des Visitandines ; les anciennes entrées Warocqué et Pentagone ne sont donc pas des implantations distinctes."
   },
   {
     "id": 2,
@@ -54,7 +51,7 @@
     "prises": true,
     "wifi": true,
     "umons": true,
-    "acces": "étudiants / public selon règlement",
+    "acces": "Étudiants et lecteurs selon les conditions de la bibliothèque UMONS",
     "horaires": {
       "lundi": [
         "08:00",
@@ -80,7 +77,7 @@
       "dimanche": null
     },
     "photo": "bibliotheque-de-la-faculte-polytechnique.webp",
-    "verifie_le": "2026-12-14",
+    "verifie_le": "2026-12-15",
     "source": "https://web.umons.ac.be/bibliotheques/implantationshoraires-et-contacts/",
     "remarque": null
   },
@@ -121,9 +118,9 @@
       "dimanche": null
     },
     "photo": "bibliotheque-de-la-faculte-architecture-urbanisme.webp",
-    "verifie_le": "2026-12-14",
+    "verifie_le": "2026-12-15",
     "source": "https://web.umons.ac.be/bibliotheques/implantationshoraires-et-contacts/",
-    "remarque": "Horaires appliqués depuis le 1er décembre 2026"
+    "remarque": "Horaire repris de la page officielle des Bibliothèques UMONS fournie. Attention : la page de contact propre à la Faculté d'Architecture affiche des heures d'accès différentes ; vérifie avec la Faculté en cas de déplacement."
   },
   {
     "id": 4,
@@ -159,9 +156,9 @@
       "dimanche": null
     },
     "photo": "l-ile-aux-livres-mons.webp",
-    "verifie_le": "2026-12-14",
+    "verifie_le": "2026-12-15",
     "source": "https://www.mons.be/fr/que-faire-a-mons/culture-et-tourisme/bibliotheques-communales/implantations/mons-lile-aux-livres",
-    "remarque": "Le portail provincial indique 17:00 le mardi et le vendredi"
+    "remarque": "Horaires confirmés dans le guide officiel de la Ville de Mons ; adresse officielle indiquée rue de la Seuwe, 7 et 24."
   },
   {
     "id": 5,
@@ -174,10 +171,13 @@
     "prises": true,
     "wifi": true,
     "umons": true,
-    "acces": "carte étudiante / lecteur",
+    "acces": "Carte étudiante / lecteur ; lundi et vendredi sur rendez-vous",
     "horaires": {
       "lundi": null,
-      "mardi": null,
+      "mardi": [
+        "08:30",
+        "17:00"
+      ],
       "mercredi": [
         "08:30",
         "17:00"
@@ -191,9 +191,9 @@
       "dimanche": null
     },
     "photo": "bibliotheque-centrale-umons.webp",
-    "verifie_le": "2026-12-14",
+    "verifie_le": "2026-12-15",
     "source": "https://web.umons.ac.be/bibliotheques/implantationshoraires-et-contacts/",
-    "remarque": "À confirmer : la page UMONS semble indiquer aussi le mardi 08:30-17:00, lundi et vendredi sur rendez-vous"
+    "remarque": "Lundi et vendredi : ouverture uniquement sur rendez-vous selon la page officielle."
   },
   {
     "id": 6,
@@ -206,39 +206,16 @@
     "prises": true,
     "wifi": true,
     "umons": false,
-    "acces": "public - wifi pour étudiants",
-    "horaires": {
-      "lundi": [
-        "08:00",
-        "18:00"
-      ],
-      "mardi": [
-        "08:00",
-        "18:00"
-      ],
-      "mercredi": [
-        "08:00",
-        "18:00"
-      ],
-      "jeudi": [
-        "08:00",
-        "18:00"
-      ],
-      "vendredi": [
-        "08:00",
-        "17:00"
-      ],
-      "samedi": null,
-      "dimanche": null
-    },
+    "acces": "Accès réservé à la communauté HELHa (étudiants, enseignants et personnel)",
+    "horaires": null,
     "photo": "centres-de-documentation-ludotheques-helha.webp",
-    "verifie_le": null,
-    "source": "https://www.polehainuyer.be/liste-bibliotheques-institutions-partenaires-pole-hainuyer/",
-    "remarque": "Horaires non retrouvés en ligne : à confirmer"
+    "verifie_le": "2026-12-15",
+    "source": "https://www.helha.be/centres-documentation/",
+    "remarque": "Centre confirmé par la HELHa. Les horaires doivent être consultés dans Hyperplanning (salle « bibliothèque campus Mons ») ; aucun horaire hebdomadaire public exploitable n'a pu être confirmé."
   },
   {
     "id": 7,
-    "nom": "Bibliothèque UCLouvain FUCaM Mons (BIMS)",
+    "nom": "Bibliothèque FUCaM Mons - Learning Center Saint-Georges (UCLouvain)",
     "type": "bibliotheque",
     "adresse": "Chaussée de Binche 151, 7000 Mons",
     "lat": 50.4535377,
@@ -247,13 +224,17 @@
     "prises": null,
     "wifi": null,
     "umons": false,
-    "acces": "carte d'accès UCLouvain (conditions pour les extérieurs à vérifier)",
+    "acces": "Carte d'accès UCLouvain",
     "horaires": {
       "lundi": [
         "09:00",
         "21:00"
       ],
       "mardi": [
+        "09:00",
+        "21:00"
+      ],
+      "mercredi": [
         "09:00",
         "21:00"
       ],
@@ -272,13 +253,13 @@
       "dimanche": null
     },
     "photo": "bibliotheque-bims-fucam-mons.webp",
-    "verifie_le": "2026-12-14",
+    "verifie_le": "2026-12-15",
     "source": "https://affluences.com/fr/sites/uclouvain",
-    "remarque": "75 places. Horaires relevés semaine du 9 novembre ; mercredi inconnu"
+    "remarque": "Horaires affichés pour la semaine du 14 au 20 décembre 2026 ; ils peuvent varier selon le calendrier académique."
   },
   {
     "id": 8,
-    "nom": "Bibliothèque HEPH-Condorcet",
+    "nom": "Bibliothèque HEPH-Condorcet - Campus de Mons",
     "type": "bibliotheque",
     "adresse": "Chemin du Champ de Mars 15, 7000 Mons",
     "lat": 50.4638929,
@@ -287,39 +268,16 @@
     "prises": null,
     "wifi": null,
     "umons": false,
-    "acces": "à vérifier",
-    "horaires": {
-      "lundi": [
-        "08:00",
-        "17:00"
-      ],
-      "mardi": [
-        "08:00",
-        "17:00"
-      ],
-      "mercredi": [
-        "08:00",
-        "17:00"
-      ],
-      "jeudi": [
-        "08:00",
-        "17:00"
-      ],
-      "vendredi": [
-        "08:00",
-        "15:00"
-      ],
-      "samedi": null,
-      "dimanche": null
-    },
-    "photo": "bibliotheque-heph-concordet.webp",
-    "verifie_le": "2026-12-14",
-    "source": "https://docpro.hainaut.be/condorcet-mons",
-    "remarque": null
+    "acces": "Inscription gratuite au réseau DOCPRO ; carte d'étudiant ou carte d'identité requise pour s'inscrire",
+    "horaires": null,
+    "photo": "bibliotheque-heph-condorcet.webp",
+    "verifie_le": "2026-12-15",
+    "source": "https://docpro.hainaut.be/mons",
+    "remarque": "Implantation confirmée sur le portail DOCPRO et par le Pôle hainuyer. Aucun horaire hebdomadaire public n'est affiché sur les pages officielles consultées."
   },
   {
     "id": 9,
-    "nom": "Bibliothèque HEH - Campus social",
+    "nom": "Bibliothèque du Département des Sciences sociales - HEH",
     "type": "bibliotheque",
     "adresse": "Avenue Victor Maistriau 13, 7000 Mons",
     "lat": 50.463659,
@@ -328,7 +286,7 @@
     "prises": null,
     "wifi": null,
     "umons": false,
-    "acces": "à vérifier",
+    "acces": "Étudiants et membres du personnel du Pôle hainuyer ; inscription et prêt gratuits",
     "horaires": {
       "lundi": [
         "07:00",
@@ -354,9 +312,9 @@
       "dimanche": null
     },
     "photo": "bibliotheque-heh-campus-social-mons.webp",
-    "verifie_le": null,
+    "verifie_le": "2026-12-15",
     "source": "https://www.heh.be/article-493-bibliotheque",
-    "remarque": "Page non datée : horaires à confirmer",
+    "remarque": "Le mercredi, la bibliothèque est ouverte le matin puis reprend à 16:00 ; les pauses sont indiquées séparément.",
     "pauses": {
       "lundi": [
         "12:30",
@@ -378,7 +336,7 @@
   },
   {
     "id": 10,
-    "nom": "Bibliothèque HEH - Campus technique",
+    "nom": "Bibliothèque du Département des Sciences et Technologies - HEH",
     "type": "bibliotheque",
     "adresse": "Avenue Victor Maistriau 8a, 7000 Mons",
     "lat": 50.461328,
@@ -387,7 +345,7 @@
     "prises": null,
     "wifi": null,
     "umons": false,
-    "acces": "emprunt ouvert au Pôle hainuyer",
+    "acces": "Étudiants et membres du personnel du Pôle hainuyer ; inscription et prêt gratuits",
     "horaires": {
       "lundi": [
         "07:45",
@@ -410,9 +368,9 @@
       "dimanche": null
     },
     "photo": "bibliotheque-heh-campus-technique-mons.webp",
-    "verifie_le": null,
+    "verifie_le": "2026-12-15",
     "source": "https://www.heh.be/article-467-service-bibliotheque",
-    "remarque": "Page non datée, et Google indique une ouverture le mardi : à confirmer",
+    "remarque": "Ouverte tous les jours sauf le mardi ; pause quotidienne de 12:00 à 12:30 les jours d'ouverture.",
     "pauses": {
       "lundi": [
         "12:00",
@@ -434,7 +392,7 @@
   },
   {
     "id": 11,
-    "nom": "Bibliothèque HEH - Campus pédagogique",
+    "nom": "Bibliothèque du Département des Sciences de l'éducation et Enseignement - HEH",
     "type": "bibliotheque",
     "adresse": "Boulevard Albert-Elisabeth 2, 7000 Mons",
     "lat": 50.4481851,
@@ -443,7 +401,7 @@
     "prises": null,
     "wifi": null,
     "umons": false,
-    "acces": "à vérifier",
+    "acces": "Élèves et membres du personnel du Pôle hainuyer ; inscription et prêt gratuits",
     "horaires": {
       "lundi": [
         "08:00",
@@ -469,9 +427,9 @@
       "dimanche": null
     },
     "photo": "bibliotheque-heh-campus-pedagogique-mons.webp",
-    "verifie_le": null,
-    "source": "https://www.heh.be/article-201-la-bibliotheque-du-departement-des-sciences-de-l-education-et-enseignement-de-mons",
-    "remarque": "Page non datée",
+    "verifie_le": "2026-12-15",
+    "source": "https://www.heh.be/article-201-la-bibliotheque-du-campus-pedagogique-de-mons",
+    "remarque": "Le mardi, ouverture uniquement à partir de 12:30.",
     "pauses": {
       "lundi": [
         "12:00",
@@ -492,85 +450,46 @@
     }
   },
   {
-    "id": 12,
-    "nom": "Bibliothèques des Sciences Humaines - UMONS (Warocqué)",
-    "type": "bibliotheque",
-    "adresse": "Place Warocqué 17, 7000 Mons",
-    "lat": 50.4589316,
-    "lng": 3.9502682,
-    "calme": true,
-    "prises": null,
-    "wifi": null,
-    "umons": true,
-    "acces": "UMONS / lecteurs",
-    "horaires": null,
-    "photo": null,
-    "verifie_le": null,
-    "source": "https://www.polehainuyer.be/liste-bibliotheques-institutions-partenaires-pole-hainuyer/",
-    "remarque": "Horaires non trouvés"
-  },
-  {
-    "id": 13,
-    "nom": "Bibliothèque des Sciences et de Médecine - UMONS (Pentagone)",
-    "type": "bibliotheque",
-    "adresse": "Avenue du Champ de Mars 6, 7000 Mons",
-    "lat": 50.4632911,
-    "lng": 3.9552605,
-    "calme": true,
-    "prises": null,
-    "wifi": null,
-    "umons": true,
-    "acces": "UMONS / lecteurs",
-    "horaires": null,
-    "photo": null,
-    "verifie_le": null,
-    "source": "https://www.polehainuyer.be/liste-bibliotheques-institutions-partenaires-pole-hainuyer/",
-    "remarque": "Position du campus, pas de la salle. Horaires actuels non trouvés"
-  },
-  {
     "id": 14,
     "nom": "Bibliothèque de Jemappes",
     "type": "bibliotheque",
-    "adresse": "Rue Félix Reghem 1, 7012 Jemappes",
+    "adresse": "Rue Réghem 1, 7012 Jemappes",
     "lat": 50.4487019,
     "lng": 3.8893329,
     "calme": true,
     "prises": null,
     "wifi": null,
     "umons": false,
-    "acces": "bibliothèque communale",
+    "acces": "Bibliothèque du réseau de lecture publique montois",
     "horaires": {
       "lundi": null,
       "mardi": [
-        "09:30",
+        "10:00",
         "18:00"
       ],
       "mercredi": [
-        "09:30",
+        "10:00",
         "18:00"
       ],
-      "jeudi": [
-        "09:30",
-        "16:30"
-      ],
+      "jeudi": null,
       "vendredi": [
-        "09:30",
+        "10:00",
         "18:00"
       ],
       "samedi": [
-        "09:30",
-        "13:00"
+        "10:00",
+        "16:00"
       ],
       "dimanche": null
     },
     "photo": null,
-    "verifie_le": null,
-    "source": "Google Maps",
-    "remarque": "Des avis signalent wifi et place pour étudier ; fermeture plus tôt pendant les congés scolaires"
+    "verifie_le": "2026-12-15",
+    "source": "https://www.mons.be/fr/vivre-a-mons/social/cohesion-sociale/fichiers-cohesion-sociale/fichiers-cohesion-sociale/guide-des-aines/%40%40download/file/Mons_Guide%2520des%2520ai%25CC%2582ne%25CC%2581s_web.pdf",
+    "remarque": "Horaires de la bibliothèque communale indiqués par le guide officiel de la Ville : mardi, mercredi et vendredi 10:00-18:00 ; samedi 10:00-16:00. Ne pas confondre avec les horaires différents du centre de documentation/EPN et de la ludothèque."
   },
   {
     "id": 15,
-    "nom": "Bibliothèque de Messines",
+    "nom": "Bibliothèque Notre-Dame de Messines",
     "type": "bibliotheque",
     "adresse": "Rue de Bertaimont 35 bis, 7000 Mons",
     "lat": null,
@@ -588,7 +507,7 @@
         "17:30"
       ],
       "jeudi": [
-        "13:00",
+        "12:00",
         "17:30"
       ],
       "vendredi": null,
@@ -596,30 +515,30 @@
       "dimanche": null
     },
     "photo": null,
-    "verifie_le": "2026-12-14",
-    "source": "https://bibliotheques.hainaut.be/mons-lire-mons-bibliotheque-de-mons-messines",
-    "remarque": "Coordonnées à ajouter"
+    "verifie_le": "2026-12-15",
+    "source": "https://www.mons.be/fr/vivre-a-mons/social/cohesion-sociale/fichiers-cohesion-sociale/fichiers-cohesion-sociale/guide-des-aines/%40%40download/file/Mons_Guide%2520des%2520ai%25CC%2582ne%25CC%2581s_web.pdf",
+    "remarque": "Les derniers horaires publiés par la Ville indiquent mercredi et jeudi de 12:00 à 17:30 ; ils remplacent les horaires précédemment inscrits dans ce fichier."
   },
   {
     "id": 16,
-    "nom": "Centre de documentation du Pôle muséal (Artothèque)",
+    "nom": "Centre de documentation du Pôle muséal - Artothèque",
     "type": "bibliotheque",
-    "adresse": "Rue Claude de Bettignies 1, 7000 Mons",
+    "adresse": "Rue Claude de Bettignies 1-3, 7000 Mons",
     "lat": 50.4542243,
     "lng": 3.9453339,
     "calme": true,
     "prises": null,
     "wifi": null,
     "umons": false,
-    "acces": "libre jeudi-vendredi ; mardi-mercredi sur rendez-vous",
+    "acces": "Accès libre jeudi et vendredi ; mardi et mercredi sur rendez-vous",
     "horaires": {
       "lundi": null,
       "mardi": [
-        "09:00",
+        "10:00",
         "17:00"
       ],
       "mercredi": [
-        "09:00",
+        "10:00",
         "17:00"
       ],
       "jeudi": [
@@ -634,8 +553,8 @@
       "dimanche": null
     },
     "photo": null,
-    "verifie_le": "2026-12-14",
-    "source": "https://bibliotheques.hainaut.be/mons-lire-mons-centre-doc-de-mons-pole-museal-artotheque",
-    "remarque": null
+    "verifie_le": "2026-12-15",
+    "source": "https://www.mons.be/fr/vivre-a-mons/social/cohesion-sociale/fichiers-cohesion-sociale/fichiers-cohesion-sociale/guide-des-aines/%40%40download/file/Mons_Guide%2520des%2520ai%25CC%2582ne%25CC%2581s_web.pdf",
+    "remarque": "Mardi et mercredi : ouverture uniquement sur rendez-vous selon le guide officiel de la Ville de Mons."
   }
 ]
