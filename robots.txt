@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://VOTRE-SITE.be/sitemap.xml
+Sitemap: https://sashafnc.github.io/ou-etudier-mons/sitemap.xml

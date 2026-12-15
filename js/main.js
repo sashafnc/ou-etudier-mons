@@ -3,7 +3,7 @@ import { activerFiltres } from './filtres.js';
 import { afficherListe } from './lieux.js';
 
 // URL de ton formulaire Formspree (voir le guide : créer un formulaire sur formspree.io)
-const FORMSPREE_URL = 'https://formspree.io/f/VOTRE_ID_FORMSPREE';
+const FORMSPREE_URL = 'https://formspree.io/f/mjyrrajk';
 
 const carte = creerCarte();
 const marqueurs = L.layerGroup().addTo(carte);
