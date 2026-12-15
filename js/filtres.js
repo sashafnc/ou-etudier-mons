@@ -1,8 +1,41 @@
 const JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
 
+// "Café de l'Été" -> "cafe de l'ete" : recherche insensible à la casse et aux accents
+function normaliser(texte) {
+    return String(texte ?? "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+}
+
+// Tous les mots tapés doivent se retrouver dans le nom, l'adresse ou le quartier
+function correspondRecherche(lieu, requete) {
+    if (!requete) return true;
+    const texte = normaliser(`${lieu.nom} ${lieu.adresse} ${lieu.quartier ?? ""}`);
+    return requete.split(/\s+/).every(mot => texte.includes(mot));
+}
+
 export function activerFiltres(lieux, afficher) {
     const actifs = new Set();
     const boutons = document.querySelectorAll('#filtres button');
+    const champ = document.getElementById('searchLieu');
+    let requete = "";
+
+    // Applique ensemble les filtres (boutons) et la recherche (texte)
+    function appliquer() {
+        const resultat = lieux.filter(lieu => {
+            if (!correspondRecherche(lieu, requete)) return false;
+            return [...actifs].every(f => {
+                if (f === 'ouvert') {
+                    return estOuvert(lieu);
+                }
+                return lieu[f];
+            });
+        });
+
+        afficher(resultat);
+    }
 
     boutons.forEach(bouton => {
         bouton.addEventListener('click', () => {
@@ -16,18 +49,20 @@ export function activerFiltres(lieux, afficher) {
                 bouton.setAttribute("aria-pressed", true);
             }
 
-            const resultat = lieux.filter(lieu => {
-                return [...actifs].every(f => {
-                    if(f === 'ouvert') {
-                        return estOuvert(lieu);
-                    }
-                    return lieu[f];
-                });
-            });
-
-            afficher(resultat);
+            appliquer();
         })
     })
+
+    champ?.addEventListener('input', () => {
+        requete = normaliser(champ.value);
+        appliquer();
+    });
+
+    // Les navigateurs peuvent conserver le texte après un rechargement
+    if (champ?.value) {
+        requete = normaliser(champ.value);
+        appliquer();
+    }
 }
 
 // "08:30" -> 510 (minutes depuis minuit)

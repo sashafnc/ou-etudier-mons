@@ -67,12 +67,6 @@ modal?.addEventListener('click', (event) => {
 form?.addEventListener('submit', async (event) => {
     event.preventDefault();
 
-    if (FORMSPREE_URL.includes('VOTRE_ID')) {
-        console.error("FORMSPREE_URL n'est pas configurée dans js/main.js");
-        afficherStatut("Le formulaire n'est pas encore configuré.", 'erreur');
-        return;
-    }
-
     const btnEnvoyer = form.querySelector('[type="submit"]');
     btnEnvoyer.disabled = true;
     cacherStatut();
