@@ -3,9 +3,8 @@ export function afficherListe(lieux) {
   if (!conteneur) return;
 
   conteneur.innerHTML = "";
-  const titre = document.createElement("h2");
-  titre.textContent = "Trouve où réviser à Mons";
-  const enTete = document.createElement("h3");
+
+  const enTete = document.createElement("h2");
   enTete.id = "titre-liste";
   const n = lieux.length;
   enTete.textContent = n === 0
@@ -13,15 +12,23 @@ export function afficherListe(lieux) {
     : `${n} ${n === 1 ? "lieu trouvé" : "lieux trouvés"}.`;
 
   const liste = document.createElement("ul");
-  conteneur.append(titre, enTete, liste);
+  conteneur.append(enTete, liste);
 
   lieux.forEach(lieu => {
     const item = document.createElement("li");
 
     const img = document.createElement("img");
-    img.src = lieu.photo ? `images/lieux/${lieu.photo}` : "images/default.jpg";
+    img.src = lieu.photo ? `images/lieux/${lieu.photo}` : "images/default.webp";
     img.alt = lieu.nom;
+    img.width = 76;   // dimensions réservées : la page ne "saute" pas pendant le chargement
+    img.height = 76;
     img.loading = "lazy";
+    img.decoding = "async";
+    // Si la photo est introuvable, on affiche la vignette par défaut
+    img.onerror = () => {
+      img.onerror = null;
+      img.src = "images/default.webp";
+    };
 
     const titre = document.createElement("h3");
     titre.textContent = lieu.nom;

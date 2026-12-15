@@ -1,4 +1,27 @@
-@import url("https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap");
+/* ===== Police Lato, hébergée sur le site (aucune requête vers Google) ===== */
+@font-face {
+    font-family: "Lato";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../fonts/lato-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Lato";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("../fonts/lato-latin-700-normal.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Lato";
+    font-style: normal;
+    font-weight: 900;
+    font-display: swap;
+    src: url("../fonts/lato-latin-900-normal.woff2") format("woff2");
+}
 
 /* ===== Palette existante ===== */
 :root {
@@ -114,6 +137,12 @@ button {
     line-height: 1;
 }
 
+#head h1 a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* 16 px minimum : sinon iOS zoome automatiquement dans le champ */
 #head input[type="search"] {
     display: block;
     width: 100%;
@@ -123,7 +152,7 @@ button {
     border-radius: 0.55rem;
     background: var(--blanc);
     color: var(--texte);
-    font-size: 0.98rem;
+    font-size: 1rem;
     box-shadow: 0 2px 8px rgba(22, 24, 29, 0.08);
 }
 
@@ -233,7 +262,25 @@ button {
     flex-direction: column;
     gap: 0.75rem;
     margin: 0;
-    padding: 1rem 1rem 6rem;
+    padding: 1rem 1rem 0.5rem;
+}
+
+#intro {
+    margin: 0;
+    color: var(--texte-doux);
+    font-size: 0.9rem;
+}
+
+/* ===== Pied de page ===== */
+#pied {
+    padding: 0.75rem 1rem 5.5rem;
+    color: var(--texte-doux);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+#pied a {
+    color: var(--bleu-fonce);
 }
 
 #titre-liste {
@@ -410,8 +457,7 @@ button {
     background: var(--bleu-clair);
 }
 
-#form-ajouter-lieu > label,
-.coords-ligne > label {
+#form-ajouter-lieu > label {
     display: flex;
     flex-direction: column;
     gap: 0.4rem;
@@ -421,12 +467,8 @@ button {
     font-weight: 700;
 }
 
-.coords-ligne > label {
-    text-align: left;
-}
-
 #form-ajouter-lieu input[type="text"],
-#form-ajouter-lieu input[type="number"] {
+#form-ajouter-lieu textarea {
     width: 100%;
     min-width: 0;
     min-height: 44px;
@@ -435,16 +477,60 @@ button {
     border-radius: 0.45rem;
     background: var(--blanc);
     color: var(--texte);
-    font-size: 0.95rem;
+    font-size: 1rem;
+    font-weight: 400;
 }
 
-#form-ajouter-lieu input::placeholder {
+#form-ajouter-lieu textarea {
+    resize: vertical;
+}
+
+#form-ajouter-lieu input::placeholder,
+#form-ajouter-lieu textarea::placeholder {
     color: #92999e;
 }
 
 #form-ajouter-lieu input:focus-visible,
+#form-ajouter-lieu textarea:focus-visible,
 #form-ajouter-lieu button:focus-visible {
     outline-color: var(--turquoise);
+}
+
+.modal-aide {
+    margin: 0;
+    color: var(--texte-doux);
+    font-size: 0.85rem;
+}
+
+.modal-aide a {
+    color: var(--bleu-fonce);
+}
+
+/* Champ anti-spam : hors écran, jamais vu par un humain */
+.champ-piege {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+#form-statut {
+    margin: 0;
+    padding: 0.7rem 0.85rem;
+    border-radius: 0.45rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+#form-statut[data-etat="ok"] {
+    background: var(--turquoise-clair);
+    color: #1f5f56;
+}
+
+#form-statut[data-etat="erreur"] {
+    background: var(--corail-clair);
+    color: #8a3a26;
 }
 
 .modal-options {
@@ -477,46 +563,6 @@ button {
 
 .modal-options input {
     accent-color: var(--bleu);
-}
-
-/* Fieldset spécifique aux coordonnées */
-.modal-coords {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.7rem;
-}
-
-.coords-ligne {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.7rem;
-}
-
-.ou-separateur {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-    color: var(--texte-doux);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-}
-
-.ou-separateur::before,
-.ou-separateur::after {
-    flex: 1;
-    height: 1px;
-    background: var(--bordure);
-    content: "";
-}
-
-.btn-pleine-large {
-    width: 100%;
-    min-height: 42px;
-    border-radius: 0.45rem;
-    font-weight: 700;
-    cursor: pointer;
 }
 
 .btn-secondaire,
@@ -552,6 +598,11 @@ button {
     background: var(--bleu-fonce);
 }
 
+.btn-primaire:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
 .modal-actions {
     display: flex;
     justify-content: flex-end;
@@ -559,31 +610,49 @@ button {
     margin-top: 0.2rem;
 }
 
-/* Bandeau affiché pendant le placement sur la carte */
-.banniere-placement {
-    position: fixed;
-    z-index: 1200;
-    top: calc(1rem + env(safe-area-inset-top));
-    left: 50%;
-    width: max-content;
-    max-width: calc(100vw - 2rem);
-    padding: 0.7rem 1rem;
-    transform: translateX(-50%);
-    border-radius: 0.5rem;
-    background: var(--bleu-fonce);
-    color: var(--blanc);
+/* ===== Pages de texte (mentions légales, vie privée) ===== */
+.page-texte #head h1 {
+    margin-bottom: 0;
+}
+
+.texte {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 3rem;
+}
+
+.texte h2 {
+    margin: 2rem 0 0.5rem;
+    color: var(--bleu-fonce);
+    font-size: 1.25rem;
+}
+
+.texte h1,
+.texte p,
+.texte ul {
+    margin: 0 0 0.9rem;
+}
+
+.texte h1 {
+    font-size: 1.8rem;
+    line-height: 1.2;
+}
+
+.texte a {
+    color: var(--bleu-fonce);
+}
+
+.texte .maj {
+    color: var(--texte-doux);
     font-size: 0.9rem;
-    font-weight: 700;
-    text-align: center;
-    box-shadow: 0 6px 20px rgba(22, 24, 29, 0.2);
 }
 
 /* ===== Version PC ===== */
 @media (min-width: 820px) {
-    body {
+    body.page-carte {
         display: grid;
         grid-template-columns: clamp(340px, 34vw, 440px) minmax(0, 1fr);
-        grid-template-rows: auto auto minmax(0, 1fr);
+        grid-template-rows: auto auto minmax(0, 1fr) auto;
         width: 100%;
         height: 100svh;
         min-height: 560px;
@@ -681,15 +750,24 @@ button {
         height: 68px;
     }
 
+    #pied {
+        grid-column: 1 / -1;
+        grid-row: 4;
+        padding: 0.5rem 2rem;
+        border-top: 1px solid var(--bordure);
+        background: var(--blanc);
+        text-align: left;
+    }
+
     #btn-ajouter {
         right: calc(1.75rem + env(safe-area-inset-right));
-        bottom: calc(1.5rem + env(safe-area-inset-bottom));
+        bottom: calc(3.5rem + env(safe-area-inset-bottom));
         width: 60px;
         height: 60px;
     }
 }
 
-/* Petits écrans : modale et coordonnées plus compactes */
+/* Petits écrans : modale plus compacte */
 @media (max-width: 380px) {
     #head {
         padding-inline: 1rem;
@@ -709,10 +787,6 @@ button {
 
     #form-ajouter-lieu {
         padding: 1rem;
-    }
-
-    .coords-ligne {
-        grid-template-columns: 1fr;
     }
 }
 

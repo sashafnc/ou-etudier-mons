@@ -4,20 +4,32 @@
 <head>
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-	<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-	<link rel="stylesheet" href="css/style.css" />+
+
 	<title>Où étudier à Mons : bibliothèques, cafés et coworkings</title>
-	<meta name="description" content="Carte des lieux pour étudier à Mons : bibliothèques, cafés, coworkings. Filtre par horaires, wifi, calme et prises.">
+	<meta name="description" content="Carte des lieux pour étudier à Mons : bibliothèques, cafés et coworkings. Filtre par horaires, wifi, calme et prises.">
+	<link rel="canonical" href="https://VOTRE-SITE.be/">
+	<meta name="theme-color" content="#397b9b">
+
+	<!-- Aperçu lors du partage (WhatsApp, Discord, Messenger…) -->
 	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Où étudier à Mons">
+	<meta property="og:locale" content="fr_BE">
 	<meta property="og:title" content="Où étudier à Mons">
 	<meta property="og:description" content="Bibliothèques, cafés et coworkings : trouve où réviser à Mons, avec horaires, wifi, prises et calme.">
-	<meta property="og:url" content="https://ou-etudier-a-mons/">
-	<meta property="og:image" content="https://ou-etudier-a-mons/images/partage.jpg">
-	<meta property="og:locale" content="fr_BE">
+	<meta property="og:url" content="https://VOTRE-SITE.be/">
+	<meta property="og:image" content="https://VOTRE-SITE.be/images/partage.jpg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Où étudier à Mons : la carte des lieux pour réviser">
 	<meta name="twitter:card" content="summary_large_image">
+
+	<link rel="icon" href="favicon.svg" type="image/svg+xml">
+	<link rel="preload" href="fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+	<link rel="stylesheet" href="css/style.css" />
 </head>
 
-<body>
+<body class="page-carte">
 	<div id="head">
 		<h1>Où étudier<br><span id="amons">à Mons</span></h1>
 		<input type="search" id="searchLieu" aria-label="Chercher un lieu" placeholder="Chercher un lieu ou un quartier">
@@ -32,49 +44,67 @@
 
 	<div id="carte"></div>
 	<section id="liste-lieux">
+		<!-- Ce texte est remplacé par la liste dès que le JavaScript l'a chargée -->
+		<p id="intro">Où étudier à Mons ? Cette carte répertorie les bibliothèques, cafés et coworkings de Mons, avec leurs horaires, le wifi, les prises et le calme.</p>
+		<noscript><p>Ce site a besoin de JavaScript pour afficher la carte et la liste des lieux.</p></noscript>
 	</section>
 
-	<button type="button" id="btn-ajouter" aria-label="Ajouter un lieu">+</button>
+	<footer id="pied">
+		<a href="mentions-legales.html">Mentions légales</a>
+		<span aria-hidden="true">·</span>
+		<a href="vie-privee.html">Vie privée</a>
+	</footer>
+
+	<button type="button" id="btn-ajouter" aria-label="Suggérer un lieu">+</button>
 
 	<dialog id="modal-ajouter-lieu" aria-labelledby="titre-modal-lieu">
-		<form id="form-ajouter-lieu" method="dialog">
+		<form id="form-ajouter-lieu">
 			<div class="modal-entete">
-				<h2 id="titre-modal-lieu">Ajouter un lieu</h2>
+				<h2 id="titre-modal-lieu">Suggérer un lieu</h2>
 				<button type="button" id="btn-fermer-modal" aria-label="Fermer">✕</button>
 			</div>
 
+			<p class="modal-aide">Tu connais un bon endroit pour étudier à Mons ? Dis-le-nous : les horaires et la position sur la carte seront vérifiés avant l'ajout.</p>
+
 			<label>
 				Nom du lieu *
-				<input type="text" name="nom" required placeholder="Ex. Bibliothèque centrale">
+				<input type="text" name="nom" required maxlength="120" placeholder="Ex. Bibliothèque centrale">
 			</label>
 
 			<label>
 				Adresse *
-				<input type="text" name="quartier" required placeholder="Ex. Rue d'Havré 35, 7000 Mons">
+				<input type="text" name="adresse" required maxlength="200" placeholder="Ex. Rue d'Havré 35, 7000 Mons">
 			</label>
 
 			<fieldset class="modal-options">
-				<legend>Critères disponibles</legend>
-				<label><input type="checkbox" name="wifi"> Wifi</label>
-				<label><input type="checkbox" name="calme"> Calme</label>
-				<label><input type="checkbox" name="prises"> Prises</label>
-				<label><input type="checkbox" name="umons"> UMONS</label>
+				<legend>Selon toi, ce lieu a…</legend>
+				<label><input type="checkbox" name="wifi" value="oui"> Wifi</label>
+				<label><input type="checkbox" name="calme" value="oui"> Calme</label>
+				<label><input type="checkbox" name="prises" value="oui"> Prises</label>
+				<label><input type="checkbox" name="umons" value="oui"> UMONS</label>
 			</fieldset>
 
 			<label>
-				Remarque ou lien
-				<input type="text" name="remarque" placeholder="Ex. Que pour étudiants de l'UMONS">
+				Remarque, horaires ou lien utile (facultatif)
+				<textarea name="remarque" rows="3" maxlength="500" placeholder="Ex. Ouvert le dimanche, plutôt animé l'après-midi…"></textarea>
 			</label>
 
+			<!-- Champ piège anti-spam : invisible pour un humain, rempli par les robots -->
+			<input type="text" name="_gotcha" class="champ-piege" tabindex="-1" autocomplete="off" aria-hidden="true">
+			<input type="hidden" name="_subject" value="Suggestion de lieu : Où étudier à Mons">
+
+			<p class="modal-aide">Ne mets aucune donnée personnelle dans ce formulaire. Voir la <a href="vie-privee.html">politique de vie privée</a>.</p>
+
+			<p id="form-statut" role="status" aria-live="polite" hidden></p>
+
 			<div class="modal-actions">
-				<button type="button" id="btn-annuler-modal" class="btn-secondaire">Annuler</button>
-				<button type="submit" class="btn-primaire">Enregistrer</button>
+				<button type="button" id="btn-annuler-modal" class="btn-secondaire">Fermer</button>
+				<button type="submit" class="btn-primaire">Envoyer</button>
 			</div>
-			<input type="text" name="site-web" hidden>
 		</form>
 	</dialog>
 
-	<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+	<script src="vendor/leaflet/leaflet.js"></script>
 	<script type="module" src="js/main.js"></script>
 </body>
 </html>
