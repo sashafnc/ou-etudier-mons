@@ -1,7 +1,7 @@
 [
   {
     "id": 1,
-    "nom": "Bibliothèque du Parc - Université de Mons",
+    "nom": "Bibliothèque du Parc - UMONS",
     "type": "bibliotheque",
     "adresse": "Rue du Rossignol 3, 7000 Mons",
     "lat": 50.45863306044754,
@@ -42,7 +42,7 @@
   },
   {
     "id": 2,
-    "nom": "Bibliothèque de la Faculté Polytechnique - Université de Mons",
+    "nom": "Bibliothèque de la Faculté Polytechnique - UMONS",
     "type": "bibliotheque",
     "adresse": "Rue de Houdain 9, 7000 Mons",
     "lat": 50.4522926,
@@ -83,7 +83,7 @@
   },
   {
     "id": 3,
-    "nom": "Bibliothèque de la Faculté d'Architecture et Urbanisme - Université de Mons",
+    "nom": "Bibliothèque de la Faculté d'Architecture et Urbanisme - UMONS",
     "type": "bibliotheque",
     "adresse": "Boulevard Dolez 31, 7000 Mons",
     "lat": 50.45165,
@@ -162,7 +162,7 @@
   },
   {
     "id": 5,
-    "nom": "Bibliothèque Centrale - Université de Mons",
+    "nom": "Bibliothèque Centrale - UMONS",
     "type": "bibliotheque",
     "adresse": "Rue Marguerite Bervoets 2, 7000 Mons",
     "lat": 50.4547059,
