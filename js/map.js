@@ -6,54 +6,44 @@ export function creerCarte() {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }).addTo(carte);
 
-  ajouterLocalisationUtilisateur(carte);
-
   return carte;
 }
 
-export function ajouterLocalisationUtilisateur(carte) {
-  let marqueurPosition = null;
-  let cerclePrecision = null;
-
-  carte.on('locationfound', (e) => {
-    const { latlng, accuracy } = e;
-
-    if (marqueurPosition) {
-      marqueurPosition.setLatLng(latlng);
-    } else {
-      marqueurPosition = L.circleMarker(latlng, {
-        radius: 9,
+export function ajouterLieux(carte, lieux) {
+  lieux.forEach(lieu => {
+    L.circleMarker([lieu.lat, lieu.lng], {
+        radius: 10,
         color: '#ffffff',
         weight: 3,
-        fillColor: '#e63946',
+        fillColor: '#2779a7',
         fillOpacity: 1
-      })
-        .addTo(carte)
-        .bindPopup('Vous êtes ici');
-    }
-
-    if (cerclePrecision) {
-      cerclePrecision.setLatLng(latlng).setRadius(accuracy);
-    } else {
-      cerclePrecision = L.circle(latlng, {
-        radius: accuracy,
-        color: '#e63946',
-        weight: 1,
-        fillColor: '#e63946',
-        fillOpacity: 0.12
-      }).addTo(carte);
-    }
-
-    carte.setView(latlng, 15);
+    })
+      .addTo(carte)
+      .bindPopup(creerPopup(lieu));
   });
+}
 
-  carte.on('locationerror', (err) => {
-    console.warn('Géolocalisation indisponible ou refusée :', err.message);
-  });
+function creerPopup(lieu) {
+  const popup = document.createElement('div');
 
-  carte.locate({
-    setView: false, // Géré manuellement dans locationfound pour garder le zoom à 15
-    enableHighAccuracy: true,
-    watch: false // Passe à true si tu veux suivre le déplacement en temps réel
-  });
+  const titre = document.createElement('strong');
+  titre.textContent = lieu.nom;
+
+  const creerLien = (url, texte) => {
+    const lien = document.createElement('a');
+    lien.href = url;
+    lien.textContent = texte;
+    lien.target = '_blank';
+    lien.rel = 'noopener';
+    return lien;
+  };
+  const saut = () => document.createElement('br');
+
+  popup.append(
+    titre, saut(),
+    lieu.adresse, saut(),
+    creerLien(`https://maps.apple.com/?daddr=${lieu.lat},${lieu.lng}`, 'Y aller avec Plans'), saut(),
+    creerLien(`https://www.google.com/maps/dir/?api=1&destination=${lieu.lat},${lieu.lng}`, 'Y aller avec Google Maps')
+  );
+  return popup;
 }
