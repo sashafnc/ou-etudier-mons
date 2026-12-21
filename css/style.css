@@ -654,6 +654,11 @@ button {
   margin: 0 0.5rem;
 }
 
+.kofi-button::after {
+    content: "";
+    display: block;
+}
+
 /* ===== Version PC ===== */
 @media (min-width: 820px) {
     body.page-carte {
@@ -771,6 +776,10 @@ button {
         bottom: calc(3.5rem + env(safe-area-inset-bottom));
         width: 60px;
         height: 60px;
+    }
+    
+    .kofi-button::after {
+        display: none;
     }
 }
 
