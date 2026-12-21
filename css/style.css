@@ -647,6 +647,13 @@ button {
     font-size: 0.9rem;
 }
 
+.kofi-button {
+  font-size: 13px !important;
+  padding: 4px 10px !important;
+  line-height: 1.4 !important;
+  margin: 0 0.5rem;
+}
+
 /* ===== Version PC ===== */
 @media (min-width: 820px) {
     body.page-carte {
