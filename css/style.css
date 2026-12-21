@@ -360,7 +360,7 @@ button {
     padding: 0.75rem 1rem 5.5rem;
     color: var(--texte-doux);
     font-size: 0.85rem;
-    text-align: left;
+    text-align: center;
 }
 
 #pied a {
@@ -369,18 +369,12 @@ button {
 
 .kofi-wrap {
     display: flex;
-    flex: 0 0 100%;      /* prend toute la ligne : le bouton est seul sur sa ligne */
-    justify-content: flex-start;
+    flex: 0 0 100%;
+    justify-content: center;
 }
 
 .sep-kofi {
-    display: none;       /* pas de "·" avant les liens quand le bouton est au-dessus */
-}
-
-.kofi-button {
-    font-size: 13px !important;
-    padding: 4px 10px !important;
-    line-height: 1.4 !important;
+    display: none;
 }
 
 /* ===== Bouton d’ajout ===== */
@@ -780,6 +774,7 @@ button {
         padding: 0.5rem 2rem;
         border-top: 1px solid var(--bordure);
         background: var(--blanc);
+        text-align: center;
     }
 
     /* Sur PC : tout sur une seule ligne */
