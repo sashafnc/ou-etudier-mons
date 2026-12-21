@@ -10,7 +10,6 @@
 	<link rel="canonical" href="https://sashafnc.github.io/ou-etudier-mons/">
 	<meta name="theme-color" content="#397b9b">
 
-	<!-- Aperçu lors du partage (WhatsApp, Discord, Messenger…) -->
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="Où étudier à Mons">
 	<meta property="og:locale" content="fr_BE">
@@ -27,12 +26,14 @@
 	<link rel="preload" href="fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
 	<link rel="stylesheet" href="css/style.css" />
+	<script data-goatcounter="https://sashafnc.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+	<script defer src="https://cloud.umami.is/script.js" data-website-id="2ee5a734-d189-4f86-a3d3-8d2bee427b9f"></script>
 </head>
 
 <body class="page-carte">
 	<div id="head">
 		<h1>Où étudier<br><span id="amons">à Mons</span></h1>
-		<input type="search" id="searchLieu" aria-label="Chercher un lieu" placeholder="Chercher un lieu ou un quartier">
+		<input type="search" id="searchLieu" aria-label="Chercher un lieu" placeholder="Chercher un lieu ou un quartier" data-umami-event="rechercher-lieu">
 	</div>
 	<div id="filtres">
 		<button type="button" data-filtre="ouvert" aria-pressed="false">Ouvert</button>
@@ -44,7 +45,6 @@
 
 	<div id="carte"></div>
 	<section id="liste-lieux">
-		<!-- Ce texte est remplacé par la liste dès que le JavaScript l'a chargée -->
 		<p id="intro">Où étudier à Mons ? Cette carte répertorie les bibliothèques, cafés et coworkings de Mons, avec leurs horaires, le wifi, les prises et le calme.</p>
 		<noscript><p>Ce site a besoin de JavaScript pour afficher la carte et la liste des lieux.</p></noscript>
 	</section>
@@ -55,7 +55,7 @@
 		<a href="vie-privee.html">Vie privée</a>
 	</footer>
 
-	<button type="button" id="btn-ajouter" aria-label="Suggérer un lieu">+</button>
+	<button type="button" id="btn-ajouter" aria-label="Suggérer un lieu" data-umami-event="ajouter-lieu">+</button>
 
 	<dialog id="modal-ajouter-lieu" aria-labelledby="titre-modal-lieu">
 		<form id="form-ajouter-lieu">
@@ -89,7 +89,6 @@
 				<textarea name="remarque" rows="3" maxlength="500" placeholder="Ex. Ouvert le dimanche, plutôt animé l'après-midi…"></textarea>
 			</label>
 
-			<!-- Champ piège anti-spam : invisible pour un humain, rempli par les robots -->
 			<input type="text" name="_gotcha" class="champ-piege" tabindex="-1" autocomplete="off" aria-hidden="true">
 			<input type="hidden" name="_subject" value="Suggestion de lieu : Où étudier à Mons">
 
@@ -98,14 +97,13 @@
 			<p id="form-statut" role="status" aria-live="polite" hidden></p>
 
 			<div class="modal-actions">
-				<button type="button" id="btn-annuler-modal" class="btn-secondaire">Fermer</button>
-				<button type="submit" class="btn-primaire">Envoyer</button>
+				<button type="button" id="btn-annuler-modal" class="btn-secondaire" data-umami-event="fermer-ajouter">Fermer</button>
+				<button type="submit" class="btn-primaire" data-umami-event="envoyer-lieu">Envoyer</button>
 			</div>
 		</form>
 	</dialog>
 
 	<script src="vendor/leaflet/leaflet.js"></script>
 	<script type="module" src="js/main.js"></script>
-	<script data-goatcounter="https://sashafnc.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
