@@ -271,18 +271,6 @@ button {
     font-size: 0.9rem;
 }
 
-/* ===== Pied de page ===== */
-#pied {
-    padding: 0.75rem 1rem 5.5rem;
-    color: var(--texte-doux);
-    font-size: 0.85rem;
-    text-align: center;
-}
-
-#pied a {
-    color: var(--bleu-fonce);
-}
-
 #titre-liste {
     margin: 0 0 0.15rem;
     color: var(--texte-doux);
@@ -357,6 +345,42 @@ button {
 
 #liste-lieux li p + p {
     margin-top: 0.18rem;
+}
+
+/* ===== Pied de page ===== */
+/* Aligné à gauche sur téléphone comme sur PC.
+   Sur téléphone, le bouton Ko-fi est seul sur sa ligne,
+   puis "Mentions légales · Vie privée" en dessous. */
+#pied {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.4rem 0.5rem;
+    padding: 0.75rem 1rem 5.5rem;
+    color: var(--texte-doux);
+    font-size: 0.85rem;
+    text-align: left;
+}
+
+#pied a {
+    color: var(--bleu-fonce);
+}
+
+.kofi-wrap {
+    display: flex;
+    flex: 0 0 100%;      /* prend toute la ligne : le bouton est seul sur sa ligne */
+    justify-content: flex-start;
+}
+
+.sep-kofi {
+    display: none;       /* pas de "·" avant les liens quand le bouton est au-dessus */
+}
+
+.kofi-button {
+    font-size: 13px !important;
+    padding: 4px 10px !important;
+    line-height: 1.4 !important;
 }
 
 /* ===== Bouton d’ajout ===== */
@@ -647,18 +671,6 @@ button {
     font-size: 0.9rem;
 }
 
-.kofi-button {
-  font-size: 13px !important;
-  padding: 4px 10px !important;
-  line-height: 1.4 !important;
-  margin: 0 0.5rem;
-}
-
-.kofi-button::after {
-    content: "";
-    display: block;
-}
-
 /* ===== Version PC ===== */
 @media (min-width: 820px) {
     body.page-carte {
@@ -768,7 +780,16 @@ button {
         padding: 0.5rem 2rem;
         border-top: 1px solid var(--bordure);
         background: var(--blanc);
-        text-align: left;
+    }
+
+    /* Sur PC : tout sur une seule ligne */
+    .kofi-wrap {
+        display: block;
+        flex: 0 0 auto;
+    }
+
+    .sep-kofi {
+        display: inline;
     }
 
     #btn-ajouter {
@@ -776,10 +797,6 @@ button {
         bottom: calc(3.5rem + env(safe-area-inset-bottom));
         width: 60px;
         height: 60px;
-    }
-    
-    .kofi-button::after {
-        display: none;
     }
 }
 
