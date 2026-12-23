@@ -39,9 +39,14 @@ function creerPopup(lieu) {
   };
   const saut = () => document.createElement('br');
 
+  const fiche = document.createElement('a');
+  fiche.href = `lieu.html?id=${lieu.id}`;
+  fiche.textContent = 'Voir la fiche';
+
   popup.append(
     titre, saut(),
     lieu.adresse, saut(),
+    fiche, saut(),
     creerLien(`https://maps.apple.com/?daddr=${lieu.lat},${lieu.lng}`, 'Y aller avec Plans'), saut(),
     creerLien(`https://www.google.com/maps/dir/?api=1&destination=${lieu.lat},${lieu.lng}`, 'Y aller avec Google Maps')
   );

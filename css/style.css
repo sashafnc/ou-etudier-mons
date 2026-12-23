@@ -665,6 +665,111 @@ button {
     font-size: 0.9rem;
 }
 
+/* ===== Carte entière cliquable (le lien est dans le titre) ===== */
+#liste-lieux ul > li { position: relative; }
+#liste-lieux li h3 a { color: inherit; text-decoration: none; }
+#liste-lieux li h3 a::after { content: ""; position: absolute; inset: 0; }
+#liste-lieux li h3 a:focus-visible { outline: none; }
+#liste-lieux li:has(h3 a:focus-visible) {
+    outline: 3px solid var(--turquoise);
+    outline-offset: 3px;
+}
+
+/* ===== Fiche d'un lieu (lieu.html) ===== */
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.badge-ouvert {
+    background: var(--turquoise-clair);
+    color: #1f5f56;
+}
+
+.badge-ferme {
+    background: var(--corail-clair);
+    color: #8a3a26;
+}
+
+.infos {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.4rem 1.25rem;
+    margin: 0 0 1rem;
+}
+
+.infos dt {
+    color: var(--texte-doux);
+    font-weight: 700;
+}
+
+.infos dd {
+    margin: 0;
+}
+
+.horaires {
+    width: 100%;
+    max-width: 26rem;
+    margin-bottom: 1rem;
+    border-collapse: collapse;
+}
+
+.horaires th,
+.horaires td {
+    padding: 0.4rem 0.6rem;
+    border-bottom: 1px solid var(--bordure);
+    text-align: left;
+}
+
+.horaires th {
+    font-weight: 700;
+}
+
+.horaires tr.aujourdhui {
+    background: var(--bleu-clair);
+}
+
+/* Bannière : photo du lieu, sous l'en-tête */
+.banniere {
+    display: block;
+    width: 100%;
+    height: clamp(150px, 30vw, 300px);
+    background: var(--bleu-clair);
+    object-fit: cover;
+}
+
+/* Mini-carte d'un lieu */
+#mini-carte {
+    isolation: isolate;
+    height: 260px;
+    margin: 0 0 1rem;
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    background: var(--bleu-clair);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+}
+
+.actions a {
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--bleu);
+    border-radius: 0.45rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.actions a:hover {
+    background: var(--bleu-clair);
+}
+
 /* ===== Version PC ===== */
 @media (min-width: 820px) {
     body.page-carte {

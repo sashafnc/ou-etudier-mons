@@ -30,8 +30,12 @@ export function afficherListe(lieux) {
       img.src = "images/default.webp";
     };
 
+    // Le lien est dans le titre ; le CSS l'étire sur toute la carte
     const titre = document.createElement("h3");
-    titre.textContent = lieu.nom;
+    const lien = document.createElement("a");
+    lien.href = `lieu.html?id=${lieu.id}`;
+    lien.textContent = lieu.nom;
+    titre.append(lien);
 
     const subcontainer = document.createElement("div");
 
