@@ -13,7 +13,6 @@ const TYPES = {
 
 const fiche = document.getElementById('fiche');
 
-// Petit outil : crée un élément avec du texte (textContent = pas de risque d'injection HTML)
 function creer(balise, texte, classe) {
     const e = document.createElement(balise);
     if (texte !== undefined) e.textContent = texte;
@@ -29,7 +28,6 @@ function creerLien(url, texte) {
     return a;
 }
 
-// Icône « navigation » (SVG fixe, sans donnée venant de l'extérieur)
 const ICONE_ITINERAIRE = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>';
 
 function creerBouton(url, texte, classe) {
@@ -39,8 +37,6 @@ function creerBouton(url, texte, classe) {
     return bouton;
 }
 
-// ===== En-tête : photo (ou fond décoratif) + type + nom + statut =====
-// Photo : "nom.webp" -> "nom-banniere.webp" (créée par outils/optimiser-images.py)
 function creerHero(lieu) {
     document.querySelector('.hero')?.remove();
 
@@ -51,7 +47,7 @@ function creerHero(lieu) {
         const img = creer('img', undefined, 'hero-img');
         img.src = `images/lieux/${lieu.photo.replace(/\.\w+$/, '-banniere.webp')}`;
         img.alt = `Photo de ${lieu.nom}`;
-        img.onerror = () => {            // pas de bannière générée : retour au fond décoratif
+        img.onerror = () => {
             img.remove();
             hero.classList.remove('hero-photo');
         };
@@ -70,10 +66,9 @@ function creerHero(lieu) {
     }
 
     hero.append(contenu);
-    fiche.before(hero); // juste sous l'en-tête du site
+    fiche.before(hero);
 }
 
-// ===== Pastille d'équipement : oui / non / à vérifier =====
 function creerEquipement(nom, valeur) {
     const etat = valeur === true ? 'oui' : valeur === false ? 'non' : 'inconnu';
     const symbole = { oui: '✓', non: '✕', inconnu: '?' }[etat];
@@ -84,7 +79,6 @@ function creerEquipement(nom, valeur) {
     return li;
 }
 
-// ===== Carte « En bref » =====
 function creerCarteInfos(lieu) {
     const carte = creer('section', undefined, 'carte-info');
     carte.append(creer('h2', 'En bref'));
@@ -108,7 +102,6 @@ function creerCarteInfos(lieu) {
     return carte;
 }
 
-// ===== Carte « Horaires » =====
 function creerCarteHoraires(lieu) {
     const carte = creer('section', undefined, 'carte-info');
     carte.append(creer('h2', 'Horaires'));
@@ -138,7 +131,6 @@ function creerCarteHoraires(lieu) {
     return carte;
 }
 
-// ===== Carte « Plan » : mini-carte + boutons d'itinéraire =====
 function creerCartePlan(lieu) {
     const carte = creer('section', undefined, 'carte-info');
     carte.append(creer('h2', 'Plan'));
@@ -156,7 +148,6 @@ function creerCartePlan(lieu) {
     return carte;
 }
 
-// À appeler quand #mini-carte est déjà dans la page : carte centrée sur ce seul lieu
 function initialiserMiniCarte(lieu) {
     const conteneur = document.getElementById('mini-carte');
     if (!conteneur || typeof L === 'undefined') return;
@@ -186,12 +177,10 @@ function afficherFiche(lieu) {
     const aCoordonnees = lieu.lat != null && lieu.lng != null;
     fiche.classList.toggle('fiche-seule', !aCoordonnees);
 
-    // Colonne de gauche : infos + horaires
     const gauche = creer('div', undefined, 'fiche-col');
     gauche.append(creerCarteInfos(lieu), creerCarteHoraires(lieu));
     fiche.append(gauche);
 
-    // Colonne de droite : plan (seulement si on connaît la position)
     if (aCoordonnees) {
         const droite = creer('div', undefined, 'fiche-col');
         droite.append(creerCartePlan(lieu));
@@ -217,7 +206,6 @@ function afficherFiche(lieu) {
     if (aCoordonnees) initialiserMiniCarte(lieu);
 }
 
-// ===== Chargement =====
 const id = Number(new URLSearchParams(location.search).get('id'));
 
 try {

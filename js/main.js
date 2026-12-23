@@ -2,7 +2,6 @@ import { creerCarte, ajouterLieux } from './map.js';
 import { activerFiltres } from './filtres.js';
 import { afficherListe } from './lieux.js';
 
-// URL de ton formulaire Formspree (voir le guide : créer un formulaire sur formspree.io)
 const FORMSPREE_URL = 'https://formspree.io/f/mjyrrajk';
 
 const carte = creerCarte();
@@ -27,7 +26,6 @@ try {
     document.getElementById('liste-lieux').textContent = "Impossible de charger les lieux.";
 }
 
-// ===== Modale « Suggérer un lieu » =====
 const btnAjouter = document.querySelector('#btn-ajouter');
 const modal = document.querySelector('#modal-ajouter-lieu');
 const form = document.querySelector('#form-ajouter-lieu');
@@ -55,15 +53,12 @@ btnAjouter?.addEventListener('click', () => {
 btnFermer?.addEventListener('click', () => modal?.close());
 btnAnnuler?.addEventListener('click', () => modal?.close());
 
-// Un clic sur le fond sombre (en dehors du formulaire) ferme la modale
 modal?.addEventListener('click', (event) => {
     if (event.target === modal) {
         modal.close();
     }
 });
 
-// Envoi de la suggestion : le formulaire part chez Formspree, qui te la transmet par e-mail.
-// Rien n'apparaît sur le site : c'est toi qui vérifies puis ajoutes le lieu dans data/lieux.json.
 form?.addEventListener('submit', async (event) => {
     event.preventDefault();
 

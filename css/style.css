@@ -1,4 +1,3 @@
-/* ===== Police Lato, hébergée sur le site (aucune requête vers Google) ===== */
 @font-face {
     font-family: "Lato";
     font-style: normal;
@@ -91,7 +90,7 @@ button {
     color: var(--blanc);
 }
 
-/* Ronds décoratifs conservés */
+/* Ronds décoratifs */
 #head::before,
 #head::after {
     position: absolute;
@@ -142,7 +141,6 @@ button {
     text-decoration: none;
 }
 
-/* 16 px minimum : sinon iOS zoome automatiquement dans le champ */
 #head input[type="search"] {
     display: block;
     width: 100%;
@@ -348,9 +346,6 @@ button {
 }
 
 /* ===== Pied de page ===== */
-/* Aligné à gauche sur téléphone comme sur PC.
-   Sur téléphone, le bouton Ko-fi est seul sur sa ligne,
-   puis "Mentions légales · Vie privée" en dessous. */
 #pied {
     display: flex;
     flex-wrap: wrap;
@@ -524,7 +519,6 @@ button {
     color: var(--bleu-fonce);
 }
 
-/* Champ anti-spam : hors écran, jamais vu par un humain */
 .champ-piege {
     position: absolute;
     left: -9999px;
@@ -675,7 +669,7 @@ button {
     outline-offset: 3px;
 }
 
-/* ===== Fiche d'un lieu (lieu.html) ===== */
+/* ===== Fiche d'un lieu ===== */
 .sr-only {
     position: absolute;
     width: 1px;
@@ -688,7 +682,7 @@ button {
     border: 0;
 }
 
-/* En-tête de la fiche : fond clair avec les ronds de la palette... */
+/* En-tête de la fiche */
 .hero {
     position: relative;
     isolation: isolate;
@@ -727,12 +721,10 @@ button {
     opacity: 0.7;
 }
 
-/* Sans photo : en-tête plus bas */
 .hero:not(.hero-photo) {
     min-height: clamp(150px, 22vw, 200px);
 }
 
-/* ... ou la photo du lieu, avec un dégradé pour garder le titre lisible */
 .hero-photo {
     background: #1b2a33;
     color: var(--blanc);
@@ -818,7 +810,6 @@ button {
     color: #8a3a26;
 }
 
-/* Contenu : cartes blanches comme dans la liste */
 .fiche {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -1268,7 +1259,6 @@ button {
         text-align: center;
     }
 
-    /* Sur PC : tout sur une seule ligne */
     .kofi-wrap {
         display: block;
         flex: 0 0 auto;
