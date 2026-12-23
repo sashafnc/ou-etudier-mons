@@ -1,3 +1,5 @@
+import { urlFicheLieu } from './slug.js';
+
 export function afficherListe(lieux) {
   const conteneur = document.getElementById("liste-lieux");
   if (!conteneur) return;
@@ -20,20 +22,18 @@ export function afficherListe(lieux) {
     const img = document.createElement("img");
     img.src = lieu.photo ? `images/lieux/${lieu.photo}` : "images/default.webp";
     img.alt = lieu.nom;
-    img.width = 76;   // dimensions réservées : la page ne "saute" pas pendant le chargement
+    img.width = 76;
     img.height = 76;
     img.loading = "lazy";
     img.decoding = "async";
-    // Si la photo est introuvable, on affiche la vignette par défaut
     img.onerror = () => {
       img.onerror = null;
       img.src = "images/default.webp";
     };
 
-    // Le lien est dans le titre ; le CSS l'étire sur toute la carte
     const titre = document.createElement("h3");
     const lien = document.createElement("a");
-    lien.href = `lieu.html?id=${lieu.id}`;
+    lien.href = urlFicheLieu(lieu);
     lien.textContent = lieu.nom;
     titre.append(lien);
 

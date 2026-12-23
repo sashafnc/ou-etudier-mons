@@ -1,3 +1,5 @@
+import { urlFicheLieu } from './slug.js';
+
 export function creerCarte() {
   const carte = L.map('carte').setView([50.4565, 3.9530], 15);
 
@@ -12,11 +14,11 @@ export function creerCarte() {
 export function ajouterLieux(carte, lieux) {
   lieux.forEach(lieu => {
     L.circleMarker([lieu.lat, lieu.lng], {
-        radius: 10,
-        color: '#ffffff',
-        weight: 3,
-        fillColor: '#2779a7',
-        fillOpacity: 1
+      radius: 10,
+      color: '#ffffff',
+      weight: 3,
+      fillColor: '#2779a7',
+      fillOpacity: 1
     })
       .addTo(carte)
       .bindPopup(creerPopup(lieu), { minWidth: 220, maxWidth: 260 });
@@ -52,7 +54,7 @@ function creerPopup(lieu) {
   popup.append(
     creerElement('strong', lieu.nom, 'popup-titre'),
     creerElement('span', lieu.adresse, 'popup-adresse'),
-    creerLien(`lieu.html?id=${lieu.id}`, 'Voir la fiche', 'popup-btn popup-btn-principal', false),
+    creerLien(urlFicheLieu(lieu), 'Voir la fiche', 'popup-btn popup-btn-principal', false),
     itineraires
   );
   return popup;

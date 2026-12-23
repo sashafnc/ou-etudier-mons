@@ -29,15 +29,24 @@
 	<link rel="preload" href="fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
 	<link rel="stylesheet" href="css/style.css" />
-	<script data-goatcounter="https://sashafnc.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 	<script defer src="https://cloud.umami.is/script.js" data-website-id="2ee5a734-d189-4f86-a3d3-8d2bee427b9f"></script>
+
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "CollectionPage",
+		"name": "Où étudier à Mons",
+		"description": "Carte des lieux pour étudier à Mons : bibliothèques, cafés et coworkings avec horaires, wifi, calme et prises.",
+		"url": "https://ou-etudier-mons.app/",
+		"inLanguage": "fr-BE"
+	}
+	</script>
 </head>
 
 <body class="page-carte">
 	<div id="head">
 		<h1>Où étudier<br><span id="amons">à Mons</span></h1>
 		<input type="search" id="searchLieu" aria-label="Chercher un lieu" placeholder="Chercher un lieu ou un quartier" data-umami-event="rechercher-lieu">
-
 	</div>
 	<div id="filtres">
 		<button type="button" data-filtre="ouvert" aria-pressed="false">Ouvert</button>
@@ -48,14 +57,15 @@
 	</div>
 
 	<div id="carte"></div>
-	<section id="liste-lieux">
+	<section id="liste-lieux" aria-label="Liste des lieux pour étudier à Mons">
 		<p id="intro">Où étudier à Mons ? Cette carte répertorie les bibliothèques, cafés et coworkings de Mons, avec leurs horaires, le wifi, les prises et le calme.</p>
-		<noscript><p>Ce site a besoin de JavaScript pour afficher la carte et la liste des lieux.</p></noscript>
+		<noscript><p>Activez JavaScript pour la carte interactive ; les fiches détaillées restent consultables via le plan du site.</p></noscript>
 	</section>
 
 	<footer id="pied">
 		<div class="kofi-wrap">
-			<script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script><script type='text/javascript'>kofiwidget2.init('Soutient moi sur Ko-fi', '#397b9b', 'M4C32CUEVF');kofiwidget2.draw();</script>
+			<script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script>
+			<script type='text/javascript'>kofiwidget2.init('Soutiens-moi sur Ko-fi', '#397b9b', 'M4C32CUEVF');kofiwidget2.draw();</script>
 		</div>
 		<span class="sep-kofi" aria-hidden="true">·</span>
 		<a href="mentions-legales.html">Mentions légales</a>

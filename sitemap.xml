@@ -2,14 +2,70 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ou-etudier-mons.app/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://ou-etudier-mons.app/mentions-legales.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://ou-etudier-mons.app/vie-privee.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://ou-etudier-mons.app/lieux/bibliotheque-du-parc-umons.html</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://ou-etudier-mons.app/lieux/bibliotheque-de-la-faculte-polytechnique-umons.html</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://ou-etudier-mons.app/lieux/bibliotheque-de-la-faculte-d-architecture-et-urbanisme-umons.html</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://ou-etudier-mons.app/lieux/l-ile-aux-livres-bibliotheque-de-mons.html</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://ou-etudier-mons.app/lieux/bibliotheque-centrale-umons.html</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://ou-etudier-mons.app/lieux/centre-de-documentation-du-campus-de-mons-helha.html</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://ou-etudier-mons.app/lieux/bibliotheque-fucam-mons-learning-center-saint-georges-uclouvain.html</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://ou-etudier-mons.app/lieux/bibliotheque-heph-condorcet-campus-de-mons.html</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://ou-etudier-mons.app/lieux/bibliotheque-du-departement-des-sciences-sociales-heh.html</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://ou-etudier-mons.app/lieux/bibliotheque-du-departement-des-sciences-et-technologies-heh.html</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://ou-etudier-mons.app/lieux/bibliotheque-du-departement-des-sciences-de-l-education-et-enseignement-heh.html</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://ou-etudier-mons.app/lieux/bibliotheque-de-jemappes.html</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://ou-etudier-mons.app/lieux/bibliotheque-notre-dame-de-messines.html</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://ou-etudier-mons.app/lieux/centre-de-documentation-du-pole-museal-artotheque.html</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
 </urlset>
