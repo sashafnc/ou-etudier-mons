@@ -676,33 +676,239 @@ button {
 }
 
 /* ===== Fiche d'un lieu (lieu.html) ===== */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* En-tête de la fiche : fond clair avec les ronds de la palette... */
+.hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: flex-end;
+    min-height: clamp(180px, 32vw, 300px);
+    overflow: hidden;
+    background: var(--bleu-clair);
+    color: var(--texte);
+}
+
+.hero::before,
+.hero::after {
+    position: absolute;
+    z-index: -1;
+    content: "";
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.hero::before {
+    top: -3.5rem;
+    right: -2rem;
+    width: 11rem;
+    height: 11rem;
+    background: var(--turquoise);
+    opacity: 0.45;
+}
+
+.hero::after {
+    top: 3rem;
+    right: 6.5rem;
+    width: 4.5rem;
+    height: 4.5rem;
+    background: var(--corail);
+    opacity: 0.7;
+}
+
+/* Sans photo : en-tête plus bas */
+.hero:not(.hero-photo) {
+    min-height: clamp(150px, 22vw, 200px);
+}
+
+/* ... ou la photo du lieu, avec un dégradé pour garder le titre lisible */
+.hero-photo {
+    background: #1b2a33;
+    color: var(--blanc);
+}
+
+.hero-photo::before {
+    inset: 0;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    background: linear-gradient(to top, rgba(22, 24, 29, 0.78) 0%, rgba(22, 24, 29, 0.25) 55%, rgba(22, 24, 29, 0) 100%);
+    opacity: 1;
+}
+
+.hero-photo::after {
+    display: none;
+}
+
+.hero-img {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-contenu {
+    width: 100%;
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem;
+}
+
+.hero-type {
+    margin: 0 0 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.8;
+}
+
+.hero h1 {
+    max-width: 36rem;
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    text-wrap: balance;
+}
+
 .badge {
-    display: inline-block;
-    padding: 0.25rem 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0.28rem 0.8rem;
+    border: 1px solid transparent;
     border-radius: 999px;
     font-size: 0.85rem;
     font-weight: 700;
 }
 
+.badge::before {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    content: "";
+}
+
 .badge-ouvert {
+    border-color: rgba(31, 95, 86, 0.25);
     background: var(--turquoise-clair);
     color: #1f5f56;
 }
 
 .badge-ferme {
+    border-color: rgba(138, 58, 38, 0.25);
     background: var(--corail-clair);
     color: #8a3a26;
+}
+
+/* Contenu : cartes blanches comme dans la liste */
+.fiche {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: 1.25rem 1.25rem 3rem;
+}
+
+.fiche-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+}
+
+.carte-info {
+    min-width: 0;
+    padding: 1.1rem 1.15rem;
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    background: var(--blanc);
+    box-shadow: var(--ombre-carte);
+}
+
+.carte-info h2 {
+    margin: 0 0 0.75rem;
+    color: var(--bleu-fonce);
+    font-size: 1rem;
+    font-weight: 900;
+}
+
+.carte-info .vide {
+    margin: 0;
+    color: var(--texte-doux);
+}
+
+/* Pastilles d'équipements */
+.equipements {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+}
+
+.equip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--bordure);
+    border-radius: 999px;
+    background: var(--blanc);
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.equip-icone {
+    font-size: 0.8rem;
+}
+
+.equip-oui {
+    border-color: rgba(120, 189, 180, 0.6);
+    background: var(--turquoise-clair);
+    color: #1f5f56;
+}
+
+.equip-non {
+    background: var(--fond);
+    color: var(--texte-doux);
+}
+
+.equip-inconnu {
+    border-style: dashed;
+    color: var(--texte-doux);
 }
 
 .infos {
     display: grid;
     grid-template-columns: max-content 1fr;
-    gap: 0.4rem 1.25rem;
-    margin: 0 0 1rem;
+    gap: 0.45rem 1.25rem;
+    margin: 0;
 }
 
 .infos dt {
     color: var(--texte-doux);
+    font-size: 0.9rem;
     font-weight: 700;
 }
 
@@ -710,63 +916,243 @@ button {
     margin: 0;
 }
 
+.remarque {
+    margin: 1rem 0 0;
+    padding: 0.7rem 0.9rem;
+    border-radius: 0.5rem;
+    background: var(--corail-clair);
+    color: #6b3322;
+    font-size: 0.9rem;
+}
+
+/* Horaires */
 .horaires {
     width: 100%;
-    max-width: 26rem;
-    margin-bottom: 1rem;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0;
 }
 
 .horaires th,
 .horaires td {
-    padding: 0.4rem 0.6rem;
+    padding: 0.5rem 0.75rem;
     border-bottom: 1px solid var(--bordure);
     text-align: left;
 }
 
+.horaires tr:last-child th,
+.horaires tr:last-child td {
+    border-bottom: 0;
+}
+
 .horaires th {
+    width: 48%;
     font-weight: 700;
 }
 
-.horaires tr.aujourdhui {
+.horaires .ferme {
+    color: var(--texte-doux);
+}
+
+.horaires tr.aujourdhui th,
+.horaires tr.aujourdhui td {
     background: var(--bleu-clair);
 }
 
-/* Bannière : photo du lieu, sous l'en-tête */
-.banniere {
-    display: block;
-    width: 100%;
-    height: clamp(150px, 30vw, 300px);
-    background: var(--bleu-clair);
-    object-fit: cover;
+.horaires tr.aujourdhui th {
+    border-radius: 0.5rem 0 0 0.5rem;
 }
 
-/* Mini-carte d'un lieu */
+.horaires tr.aujourdhui td {
+    border-radius: 0 0.5rem 0.5rem 0;
+}
+
+.tag-jour {
+    margin-left: 0.5rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    background: var(--bleu);
+    color: var(--blanc);
+    font-size: 0.7rem;
+    font-weight: 700;
+    vertical-align: 0.1em;
+}
+
+/* Mini-carte et boutons d'itinéraire */
 #mini-carte {
     isolation: isolate;
-    height: 260px;
+    height: clamp(220px, 34vw, 280px);
     margin: 0 0 1rem;
     border: 1px solid var(--bordure);
-    border-radius: var(--rayon);
+    border-radius: 0.6rem;
     background: var(--bleu-clair);
 }
 
 .actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.6rem;
-    margin-top: 1.5rem;
+    gap: 0.7rem;
 }
 
-.actions a {
-    padding: 0.55rem 1rem;
+.btn-itineraire {
+    display: inline-flex;
+    flex: 1 1 9rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.6rem 1.1rem;
     border: 1px solid var(--bleu);
-    border-radius: 0.45rem;
+    border-radius: 0.6rem;
     font-weight: 700;
     text-decoration: none;
+    transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
 }
 
-.actions a:hover {
+.btn-itineraire:active {
+    transform: scale(0.98);
+}
+
+.btn-it-principal {
+    background: var(--bleu);
+    color: var(--blanc);
+}
+
+.btn-it-principal:hover {
+    border-color: var(--bleu-fonce);
+    background: var(--bleu-fonce);
+}
+
+.btn-it-secondaire {
+    background: var(--blanc);
+    color: var(--bleu-fonce);
+}
+
+.btn-it-secondaire:hover {
+    background: var(--bleu-clair);
+}
+
+/* Pied de la fiche */
+.fiche-pied {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+}
+
+.fiche-pied p {
+    margin: 0;
+    color: var(--texte-doux);
+    font-size: 0.85rem;
+}
+
+.fiche-pied a {
+    color: var(--bleu-fonce);
+}
+
+.lien-retour {
+    font-weight: 700;
+}
+
+/* Petits écrans : un bouton par ligne */
+@media (max-width: 420px) {
+    .btn-itineraire {
+        flex-basis: 100%;
+    }
+}
+
+@media (min-width: 820px) {
+    .hero-contenu {
+        padding: 2rem 2rem 1.75rem;
+    }
+
+    .fiche {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+        padding: 1.75rem 2rem 3rem;
+    }
+
+    .fiche.fiche-seule {
+        grid-template-columns: minmax(0, 40rem);
+        justify-content: center;
+    }
+}
+
+/* ===== Popup de la carte ===== */
+#carte .leaflet-popup-content-wrapper {
+    border-radius: var(--rayon);
+    box-shadow: 0 8px 24px rgba(22, 24, 29, 0.2);
+}
+
+#carte .leaflet-popup-content {
+    margin: 0.9rem 1rem;
+    font-family: "Lato", Arial, Helvetica, sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.35;
+}
+
+.popup-lieu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.popup-lieu .popup-titre {
+    padding-right: 0.9rem;
+    color: var(--texte);
+    font-size: 1rem;
+    font-weight: 900;
+    line-height: 1.25;
+}
+
+.popup-lieu .popup-adresse {
+    margin-bottom: 0.55rem;
+    color: var(--texte-doux);
+    font-size: 0.85rem;
+}
+
+.leaflet-popup-content .popup-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--bleu);
+    border-radius: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.leaflet-popup-content .popup-btn-principal {
+    background: var(--bleu);
+    color: var(--blanc);
+}
+
+.leaflet-popup-content .popup-btn-principal:hover {
+    border-color: var(--bleu-fonce);
+    background: var(--bleu-fonce);
+}
+
+.popup-itineraires {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+    margin-top: 0.4rem;
+}
+
+.leaflet-popup-content .popup-btn-secondaire {
+    min-height: 36px;
+    border-color: var(--bordure);
+    background: var(--blanc);
+    color: var(--bleu-fonce);
+    font-size: 0.82rem;
+}
+
+.leaflet-popup-content .popup-btn-secondaire:hover {
+    border-color: var(--bleu);
     background: var(--bleu-clair);
 }
 

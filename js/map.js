@@ -19,36 +19,41 @@ export function ajouterLieux(carte, lieux) {
         fillOpacity: 1
     })
       .addTo(carte)
-      .bindPopup(creerPopup(lieu));
+      .bindPopup(creerPopup(lieu), { minWidth: 220, maxWidth: 260 });
   });
 }
 
-function creerPopup(lieu) {
-  const popup = document.createElement('div');
+function creerElement(balise, texte, classe) {
+  const e = document.createElement(balise);
+  if (texte !== undefined) e.textContent = texte;
+  if (classe) e.className = classe;
+  return e;
+}
 
-  const titre = document.createElement('strong');
-  titre.textContent = lieu.nom;
-
-  const creerLien = (url, texte) => {
-    const lien = document.createElement('a');
-    lien.href = url;
-    lien.textContent = texte;
+function creerLien(url, texte, classe, nouvelOnglet = true) {
+  const lien = creerElement('a', texte, classe);
+  lien.href = url;
+  if (nouvelOnglet) {
     lien.target = '_blank';
     lien.rel = 'noopener';
-    return lien;
-  };
-  const saut = () => document.createElement('br');
+  }
+  return lien;
+}
 
-  const fiche = document.createElement('a');
-  fiche.href = `lieu.html?id=${lieu.id}`;
-  fiche.textContent = 'Voir la fiche';
+function creerPopup(lieu) {
+  const popup = creerElement('div', undefined, 'popup-lieu');
+
+  const itineraires = creerElement('div', undefined, 'popup-itineraires');
+  itineraires.append(
+    creerLien(`https://www.google.com/maps/dir/?api=1&destination=${lieu.lat},${lieu.lng}`, 'Google Maps', 'popup-btn popup-btn-secondaire'),
+    creerLien(`https://maps.apple.com/?daddr=${lieu.lat},${lieu.lng}`, 'Plans', 'popup-btn popup-btn-secondaire')
+  );
 
   popup.append(
-    titre, saut(),
-    lieu.adresse, saut(),
-    fiche, saut(),
-    creerLien(`https://maps.apple.com/?daddr=${lieu.lat},${lieu.lng}`, 'Y aller avec Plans'), saut(),
-    creerLien(`https://www.google.com/maps/dir/?api=1&destination=${lieu.lat},${lieu.lng}`, 'Y aller avec Google Maps')
+    creerElement('strong', lieu.nom, 'popup-titre'),
+    creerElement('span', lieu.adresse, 'popup-adresse'),
+    creerLien(`lieu.html?id=${lieu.id}`, 'Voir la fiche', 'popup-btn popup-btn-principal', false),
+    itineraires
   );
   return popup;
 }

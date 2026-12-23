@@ -29,32 +29,137 @@ function creerLien(url, texte) {
     return a;
 }
 
-function ouiNon(valeur) {
-    if (valeur === true) return 'Oui';
-    if (valeur === false) return 'Non';
-    return 'À vérifier';
+// Icône « navigation » (SVG fixe, sans donnée venant de l'extérieur)
+const ICONE_ITINERAIRE = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>';
+
+function creerBouton(url, texte, classe) {
+    const bouton = creerLien(url, texte);
+    bouton.className = `btn-itineraire ${classe}`;
+    bouton.insertAdjacentHTML('afterbegin', ICONE_ITINERAIRE);
+    return bouton;
 }
 
-// Bannière : "nom.webp" -> "nom-banniere.webp" (créée par outils/optimiser-images.py)
-function afficherBanniere(lieu) {
-    document.querySelector('.banniere')?.remove();
-    if (!lieu.photo) return;
+// ===== En-tête : photo (ou fond décoratif) + type + nom + statut =====
+// Photo : "nom.webp" -> "nom-banniere.webp" (créée par outils/optimiser-images.py)
+function creerHero(lieu) {
+    document.querySelector('.hero')?.remove();
 
-    const img = creer('img', undefined, 'banniere');
-    img.src = `images/lieux/${lieu.photo.replace(/\.\w+$/, '-banniere.webp')}`;
-    img.alt = lieu.nom;
-    img.onerror = () => img.remove(); // pas de bannière générée : on n'affiche rien
-    fiche.before(img);                // juste sous l'en-tête, avant le contenu
+    const hero = creer('div', undefined, 'hero');
+
+    if (lieu.photo) {
+        hero.classList.add('hero-photo');
+        const img = creer('img', undefined, 'hero-img');
+        img.src = `images/lieux/${lieu.photo.replace(/\.\w+$/, '-banniere.webp')}`;
+        img.alt = `Photo de ${lieu.nom}`;
+        img.onerror = () => {            // pas de bannière générée : retour au fond décoratif
+            img.remove();
+            hero.classList.remove('hero-photo');
+        };
+        hero.append(img);
+    }
+
+    const contenu = creer('div', undefined, 'hero-contenu');
+    if (TYPES[lieu.type]) contenu.append(creer('p', TYPES[lieu.type], 'hero-type'));
+    contenu.append(creer('h1', lieu.nom));
+
+    if (lieu.horaires) {
+        const ouvert = estOuvert(lieu);
+        contenu.append(creer('p',
+            ouvert ? 'Ouvert actuellement' : 'Fermé actuellement',
+            ouvert ? 'badge badge-ouvert' : 'badge badge-ferme'));
+    }
+
+    hero.append(contenu);
+    fiche.before(hero); // juste sous l'en-tête du site
 }
 
-// Mini-carte : uniquement ce lieu, centré dessus
-function afficherCarte(lieu) {
-    if (lieu.lat == null || lieu.lng == null || typeof L === 'undefined') return;
+// ===== Pastille d'équipement : oui / non / à vérifier =====
+function creerEquipement(nom, valeur) {
+    const etat = valeur === true ? 'oui' : valeur === false ? 'non' : 'inconnu';
+    const symbole = { oui: '✓', non: '✕', inconnu: '?' }[etat];
+    const texte = { oui: 'oui', non: 'non', inconnu: 'à vérifier' }[etat];
 
-    fiche.append(creer('h2', 'Plan'));
+    const li = creer('li', undefined, `equip equip-${etat}`);
+    li.append(creer('span', symbole, 'equip-icone'), nom, creer('span', ` : ${texte}`, 'sr-only'));
+    return li;
+}
+
+// ===== Carte « En bref » =====
+function creerCarteInfos(lieu) {
+    const carte = creer('section', undefined, 'carte-info');
+    carte.append(creer('h2', 'En bref'));
+
+    const equipements = creer('ul', undefined, 'equipements');
+    equipements.append(
+        creerEquipement('Wi-Fi', lieu.wifi),
+        creerEquipement('Prises', lieu.prises),
+        creerEquipement('Calme', lieu.calme)
+    );
+    if (lieu.umons === true) equipements.append(creerEquipement('UMONS', true));
+    carte.append(equipements);
+
+    const infos = creer('dl', undefined, 'infos');
+    const ligne = (titre, valeur) => infos.append(creer('dt', titre), creer('dd', valeur));
+    ligne('Adresse', lieu.adresse);
+    ligne('Accès', lieu.acces ?? 'À vérifier');
+    carte.append(infos);
+
+    if (lieu.remarque) carte.append(creer('p', lieu.remarque, 'remarque'));
+    return carte;
+}
+
+// ===== Carte « Horaires » =====
+function creerCarteHoraires(lieu) {
+    const carte = creer('section', undefined, 'carte-info');
+    carte.append(creer('h2', 'Horaires'));
+
+    if (!lieu.horaires) {
+        carte.append(creer('p', 'Horaires non renseignés pour le moment.', 'vide'));
+        return carte;
+    }
+
+    const table = creer('table', undefined, 'horaires');
+    const aujourdhui = JOURS_JS[new Date().getDay()];
+
+    JOURS.forEach(jour => {
+        const plage = lieu.horaires[jour];
+        let texte = plage ? `${plage[0]} – ${plage[1]}` : 'Fermé';
+        const pause = lieu.pauses?.[jour];
+        if (plage && pause) texte += ` (pause ${pause[0]} – ${pause[1]})`;
+
+        const tr = creer('tr', undefined, jour === aujourdhui ? 'aujourdhui' : '');
+        const th = creer('th', jour.charAt(0).toUpperCase() + jour.slice(1));
+        if (jour === aujourdhui) th.append(creer('span', "aujourd'hui", 'tag-jour'));
+        tr.append(th, creer('td', texte, plage ? '' : 'ferme'));
+        table.append(tr);
+    });
+
+    carte.append(table);
+    return carte;
+}
+
+// ===== Carte « Plan » : mini-carte + boutons d'itinéraire =====
+function creerCartePlan(lieu) {
+    const carte = creer('section', undefined, 'carte-info');
+    carte.append(creer('h2', 'Plan'));
+
     const conteneur = creer('div');
     conteneur.id = 'mini-carte';
-    fiche.append(conteneur); // le conteneur doit être dans la page avant de créer la carte
+    carte.append(conteneur);
+
+    const actions = creer('div', undefined, 'actions');
+    actions.append(
+        creerBouton(`https://www.google.com/maps/dir/?api=1&destination=${lieu.lat},${lieu.lng}`, 'Google Maps', 'btn-it-principal'),
+        creerBouton(`https://maps.apple.com/?daddr=${lieu.lat},${lieu.lng}`, 'Plans', 'btn-it-secondaire')
+    );
+    carte.append(actions);
+    return carte;
+}
+
+// À appeler quand #mini-carte est déjà dans la page : carte centrée sur ce seul lieu
+function initialiserMiniCarte(lieu) {
+    const conteneur = document.getElementById('mini-carte');
+    if (!conteneur || typeof L === 'undefined') return;
 
     const carte = L.map(conteneur, { scrollWheelZoom: false }).setView([lieu.lat, lieu.lng], 17);
 
@@ -76,54 +181,26 @@ function afficherFiche(lieu) {
     document.title = `${lieu.nom} | Où étudier à Mons`;
     fiche.replaceChildren();
 
-    afficherBanniere(lieu);
+    creerHero(lieu);
 
-    fiche.append(creer('h1', lieu.nom));
-    if (TYPES[lieu.type]) fiche.append(creer('p', TYPES[lieu.type], 'maj'));
+    const aCoordonnees = lieu.lat != null && lieu.lng != null;
+    fiche.classList.toggle('fiche-seule', !aCoordonnees);
 
-    if (lieu.horaires) {
-        const ouvert = estOuvert(lieu);
-        fiche.append(creer('p',
-            ouvert ? 'Ouvert actuellement' : 'Fermé actuellement',
-            ouvert ? 'badge badge-ouvert' : 'badge badge-ferme'));
+    // Colonne de gauche : infos + horaires
+    const gauche = creer('div', undefined, 'fiche-col');
+    gauche.append(creerCarteInfos(lieu), creerCarteHoraires(lieu));
+    fiche.append(gauche);
+
+    // Colonne de droite : plan (seulement si on connaît la position)
+    if (aCoordonnees) {
+        const droite = creer('div', undefined, 'fiche-col');
+        droite.append(creerCartePlan(lieu));
+        fiche.append(droite);
     }
 
-    // Informations générales
-    const infos = creer('dl', undefined, 'infos');
-    const ligne = (titre, valeur) => infos.append(creer('dt', titre), creer('dd', valeur));
-    ligne('Adresse', lieu.adresse);
-    ligne('Accès', lieu.acces ?? 'À vérifier');
-    ligne('Wi-Fi', ouiNon(lieu.wifi));
-    ligne('Prises', ouiNon(lieu.prises));
-    ligne('Calme', ouiNon(lieu.calme));
-    fiche.append(infos);
-
-    afficherCarte(lieu);
-
-    // Horaires
-    fiche.append(creer('h2', 'Horaires'));
-    if (!lieu.horaires) {
-        fiche.append(creer('p', 'Horaires non renseignés pour le moment.'));
-    } else {
-        const table = creer('table', undefined, 'horaires');
-        const aujourdhui = JOURS_JS[new Date().getDay()];
-        JOURS.forEach(jour => {
-            const plage = lieu.horaires[jour];
-            let texte = plage ? `${plage[0]} – ${plage[1]}` : 'Fermé';
-            const pause = lieu.pauses?.[jour];
-            if (plage && pause) texte += ` (pause ${pause[0]} – ${pause[1]})`;
-
-            const tr = creer('tr', undefined, jour === aujourdhui ? 'aujourdhui' : '');
-            tr.append(creer('th', jour.charAt(0).toUpperCase() + jour.slice(1)), creer('td', texte));
-            table.append(tr);
-        });
-        fiche.append(table);
-    }
-
-    if (lieu.remarque) fiche.append(creer('p', `Remarque : ${lieu.remarque}`));
-
-    // Origine de l'information
-    const origine = creer('p', undefined, 'maj');
+    // Pied : origine de l'information + retour
+    const pied = creer('div', undefined, 'fiche-pied');
+    const origine = creer('p');
     origine.append(lieu.verifie_le
         ? `Informations vérifiées le ${new Date(lieu.verifie_le).toLocaleDateString('fr-BE', { day: 'numeric', month: 'long', year: 'numeric' })}. `
         : 'Informations non vérifiées récemment : consulte le site du lieu avant de te déplacer. ');
@@ -132,20 +209,12 @@ function afficherFiche(lieu) {
     } else if (lieu.source) {
         origine.append(`Source : ${lieu.source}`);
     }
-    fiche.append(origine);
-
-    // Boutons
-    const actions = creer('p', undefined, 'actions');
-    if (lieu.lat != null && lieu.lng != null) {
-        actions.append(
-            creerLien(`https://www.google.com/maps/dir/?api=1&destination=${lieu.lat},${lieu.lng}`, 'Y aller avec Google Maps'),
-            creerLien(`https://maps.apple.com/?daddr=${lieu.lat},${lieu.lng}`, 'Y aller avec Plans')
-        );
-    }
-    const retour = creer('a', '← Retour à la carte');
+    const retour = creer('a', 'Retour à la carte', 'lien-retour');
     retour.href = './';
-    actions.append(retour);
-    fiche.append(actions);
+    pied.append(origine, retour);
+    fiche.append(pied);
+
+    if (aCoordonnees) initialiserMiniCarte(lieu);
 }
 
 // ===== Chargement =====
