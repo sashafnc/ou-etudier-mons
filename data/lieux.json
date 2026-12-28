@@ -603,5 +603,52 @@
     "source": "https://www.visitmons.be/fr/restaurants/texas-coffee-house-339727",
     "remarque": "Calme généralement correct en semaine hors heure de pointe, plus bruyant le week-end",
     "photo": null
+  },
+  {
+    "id": 18,
+    "nom": "Five Senses",
+    "type": "cafe",
+    "adresse": "Grand place 33, 7000 Mons",
+    "lat": 50.453918188347,
+    "lng": 3.951819896698,
+    "calme": true,
+    "prises": null,
+    "wifi": true,
+    "umons": false,
+    "acces": "À vérifier",
+    "horaires": {
+      "lundi": [
+        "09:00",
+        "18:00"
+      ],
+      "mardi": [
+        "09:00",
+        "18:00"
+      ],
+      "mercredi": [
+        "09:00",
+        "18:00"
+      ],
+      "jeudi": [
+        "09:00",
+        "18:00"
+      ],
+      "vendredi": [
+        "09:00",
+        "18:00"
+      ],
+      "samedi": [
+        "09:30",
+        "18:00"
+      ],
+      "dimanche": [
+        "09:30",
+        "18:00"
+      ]
+    },
+    "verifie_le": "2026-12-28",
+    "source": "https://www.facebook.com/FiveSensesMons/",
+    "remarque": "Bar à café, bubble tea, snacks et pauses sucrées.\n\nBLOCUS NIGHTS : 19h à 23h\n21/12 -> 23/12\n27/12 -> 30/12\n2/01 -> 3/01",
+    "photo": null
   }
 ]
