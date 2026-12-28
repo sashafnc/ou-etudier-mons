@@ -650,5 +650,46 @@
     "source": "https://www.facebook.com/FiveSensesMons/",
     "remarque": "Bar à café, bubble tea, snacks et pauses sucrées.\n\nBLOCUS NIGHTS : 19h à 23h\n21/12 -> 23/12\n27/12 -> 30/12\n2/01 -> 3/01",
     "photo": null
+  },
+  {
+    "id": 19,
+    "nom": "Le Paddington",
+    "type": "cafe",
+    "adresse": "Rue Notre Dame 66, 7000 Mons",
+    "lat": 50.45004017839741,
+    "lng": 3.9505854768830684,
+    "calme": true,
+    "prises": null,
+    "wifi": null,
+    "umons": false,
+    "acces": "À vérifier",
+    "horaires": {
+      "lundi": [
+        "10:00",
+        "17:00"
+      ],
+      "mardi": [
+        "10:00",
+        "17:00"
+      ],
+      "mercredi": [
+        "10:00",
+        "17:00"
+      ],
+      "jeudi": [
+        "10:00",
+        "17:00"
+      ],
+      "vendredi": [
+        "10:00",
+        "17:00"
+      ],
+      "samedi": null,
+      "dimanche": null
+    },
+    "verifie_le": "2026-12-28",
+    "source": "https://www.facebook.com/lepaddingtoncafe/",
+    "remarque": "Salon de thé",
+    "photo": null
   }
 ]
