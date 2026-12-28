@@ -556,5 +556,52 @@
     "verifie_le": "2026-12-15",
     "source": "https://www.mons.be/fr/vivre-a-mons/social/cohesion-sociale/fichiers-cohesion-sociale/fichiers-cohesion-sociale/guide-des-aines/%40%40download/file/Mons_Guide%2520des%2520ai%25CC%2582ne%25CC%2581s_web.pdf",
     "remarque": "Mardi et mercredi : ouverture uniquement sur rendez-vous selon le guide officiel de la Ville de Mons."
+  },
+  {
+    "id": 17,
+    "nom": "Texas Coffee House",
+    "type": "cafe",
+    "adresse": "Rue de la Chaussée 37",
+    "lat": 50.452939966441654,
+    "lng": 3.951174581859963,
+    "calme": true,
+    "prises": null,
+    "wifi": true,
+    "umons": false,
+    "acces": "Accès PMR",
+    "horaires": {
+      "lundi": [
+        "08:30",
+        "18:00"
+      ],
+      "mardi": [
+        "08:30",
+        "18:00"
+      ],
+      "mercredi": [
+        "08:30",
+        "18:00"
+      ],
+      "jeudi": [
+        "08:30",
+        "18:00"
+      ],
+      "vendredi": [
+        "08:30",
+        "18:00"
+      ],
+      "samedi": [
+        "09:00",
+        "18:00"
+      ],
+      "dimanche": [
+        "10:00",
+        "17:00"
+      ]
+    },
+    "verifie_le": "2026-12-28",
+    "source": "https://www.visitmons.be/fr/restaurants/texas-coffee-house-339727",
+    "remarque": "Calme généralement correct en semaine hors heure de pointe, plus bruyant le week-end",
+    "photo": null
   }
 ]
