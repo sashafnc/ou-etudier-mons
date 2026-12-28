@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- Cette page manipule ta clé GitHub : aucun script externe, et seuls GitHub et OpenStreetMap sont contactés -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src https://api.github.com https://nominatim.openstreetmap.org; base-uri 'none'; form-action 'none'">
+<title>Gestion des lieux</title>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, sans-serif; background: #f4f6f7; color: #292d31; line-height: 1.45; }
+  header { background: #397b9b; color: #fff; padding: 1rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  header h1 { margin: 0; font-size: 1.2rem; }
+  main { max-width: 42rem; margin: 0 auto; padding: 1rem 1rem 4rem; }
+  .carte { background: #fff; border: 1px solid #e0e3e5; border-radius: .7rem; padding: 1rem; margin-bottom: 1rem; }
+  .carte h2 { margin: 0 0 .75rem; font-size: 1.05rem; }
+  label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: .75rem; }
+  input, select, textarea, button { font: inherit; }
+  input:not([type=checkbox]):not([type=time]), select, textarea { display: block; width: 100%; margin-top: .25rem; padding: .55rem .65rem; border: 1px solid #c9ced2; border-radius: .45rem; background: #fff; font-weight: 400; }
+  button { padding: .55rem .9rem; border: 1px solid #397b9b; border-radius: .45rem; background: #fff; color: #285d78; cursor: pointer; }
+  button.principal { background: #397b9b; color: #fff; font-weight: 700; }
+  button.danger { border-color: #b3472f; color: #b3472f; }
+  button:disabled { opacity: .5; cursor: wait; }
+  .ligne { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
+  .trois { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+  .aide { color: #656d73; font-size: .85rem; margin: -.25rem 0 .75rem; }
+  .jour { border-top: 1px solid #eee; padding: .5rem 0; }
+  .jour > label { margin: 0; display: flex; gap: .45rem; align-items: center; }
+  .heures { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-top: .4rem; font-size: .9rem; }
+  input[type=time] { padding: .3rem; border: 1px solid #c9ced2; border-radius: .4rem; }
+  #plan { height: 260px; border-radius: .5rem; margin-bottom: .5rem; }
+  #lieux { list-style: none; margin: 0; padding: 0; }
+  #lieux li { display: flex; justify-content: space-between; align-items: center; gap: .75rem; border-top: 1px solid #eee; padding: .5rem 0; }
+  #message { position: fixed; left: 1rem; right: 1rem; bottom: 1rem; margin: auto; max-width: 40rem; padding: .8rem 1rem; border-radius: .5rem; background: #285d78; color: #fff; z-index: 2000; }
+  #message.erreur { background: #b3472f; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Gestion des lieux</h1>
+  <button id="verrouiller" hidden>Verrouiller</button>
+</header>
+
+<main>
+  <!-- Première fois sur cet appareil -->
+  <form id="config" class="carte" hidden>
+    <h2>Première utilisation sur cet appareil</h2>
+    <p class="aide">Colle ta clé GitHub (fine-grained token limité au dépôt <b>ou-etudier-mons</b>, permission <b>Contents : Read and write</b>). Elle reste dans ce navigateur, chiffrée avec ton mot de passe.</p>
+    <label>Clé GitHub <input id="config-cle" type="password" required autocomplete="off" placeholder="github_pat_…"></label>
+    <label>Choisis un mot de passe (8 caractères minimum) <input id="config-mdp" type="password" required minlength="8" autocomplete="new-password"></label>
+    <button class="principal">Enregistrer</button>
+  </form>
+
+  <form id="connexion" class="carte" hidden>
+    <h2>Connexion</h2>
+    <label>Mot de passe <input id="mdp" type="password" required autocomplete="current-password"></label>
+    <div class="ligne">
+      <button class="principal">Entrer</button>
+      <button type="button" id="oublier">Changer de clé ou de mot de passe</button>
+    </div>
+  </form>
+
+  <section id="accueil" hidden>
+    <div class="carte">
+      <button class="principal" id="nouveau">+ Ajouter un lieu</button>
+    </div>
+    <div class="carte">
+      <h2 id="compte">Lieux</h2>
+      <ul id="lieux"></ul>
+    </div>
+  </section>
+
+  <form id="fiche" hidden>
+    <div class="carte">
+      <h2 id="titre-fiche">Nouveau lieu</h2>
+      <label>Nom * <input id="nom" required maxlength="120"></label>
+      <label>Type
+        <select id="type">
+          <option value="bibliotheque">Bibliothèque</option>
+          <option value="cafe">Café</option>
+          <option value="cafe-librairie">Café-librairie</option>
+          <option value="cafe-coworking">Café-coworking</option>
+          <option value="coworking">Coworking</option>
+        </select>
+      </label>
+      <label>Adresse * <input id="adresse" required maxlength="200" placeholder="Rue de Houdain 9, 7000 Mons"></label>
+      <div class="ligne" style="margin-bottom:.75rem"><button type="button" id="localiser">Placer sur la carte</button></div>
+      <div id="plan"></div>
+      <p class="aide">Clique sur la carte ou déplace le point pour corriger la position.</p>
+      <label>Coordonnées (tu peux coller celles de Google Maps) <input id="coords" placeholder="50.4542, 3.9523"></label>
+    </div>
+
+    <div class="carte">
+      <h2>Infos</h2>
+      <div class="trois">
+        <label>Wi-Fi <select id="wifi" class="etat"></select></label>
+        <label>Prises <select id="prises" class="etat"></select></label>
+        <label>Calme <select id="calme" class="etat"></select></label>
+      </div>
+      <label class="ligne"><input type="checkbox" id="umons"> Lieu UMONS</label>
+      <label>Accès <input id="acces" maxlength="200" placeholder="Ex. Ouvert à tous, gratuit"></label>
+      <label>Remarque <textarea id="remarque" rows="3"></textarea></label>
+      <label>Source (lien officiel) <input id="source" placeholder="https://…"></label>
+      <label>Vérifié le <input type="date" id="verifie"></label>
+    </div>
+
+    <div class="carte">
+      <h2>Horaires</h2>
+      <label class="ligne"><input type="checkbox" id="inconnus"> Horaires inconnus</label>
+      <div id="horaires">
+        <button type="button" id="copier">Copier lundi sur mardi → vendredi</button>
+        <div id="jours"></div>
+      </div>
+    </div>
+
+    <div class="carte">
+      <h2>Photo</h2>
+      <label>Choisir une photo (elle est redimensionnée automatiquement) <input type="file" id="photo" accept="image/*"></label>
+      <p class="aide" id="photo-info"></p>
+    </div>
+
+    <div class="ligne">
+      <button class="principal" id="publier">Publier</button>
+      <button type="button" id="annuler">Annuler</button>
+      <button type="button" id="supprimer" class="danger">Supprimer ce lieu</button>
+    </div>
+  </form>
+</main>
+
+<p id="message" role="status" hidden></p>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script>
+(() => {
+'use strict';
+const DEPOT = 'sashafnc/ou-etudier-mons';
+const BRANCHE = 'main';
+const CLE_STOCKAGE = 'gestion-cle';
+const JOURS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
+const $ = id => document.getElementById(id);
+
+let jeton = null;
+let lieux = [];
+let edition = null;   // id du lieu en cours de modification, null = nouveau
+let carte, marqueur;
+let modifie = false;
+
+/* ---------- Messages et écrans ---------- */
+let minuterie;
+function message(texte, erreur = false) {
+  clearTimeout(minuterie);
+  $('message').textContent = texte;
+  $('message').className = erreur ? 'erreur' : '';
+  $('message').hidden = false;
+  if (!erreur) minuterie = setTimeout(() => $('message').hidden = true, 8000);
+}
+function ecran(nom) {
+  for (const id of ['config', 'connexion', 'accueil', 'fiche']) $(id).hidden = id !== nom;
+  $('verrouiller').hidden = !jeton;
+  window.scrollTo(0, 0);
+}
+
+/* ---------- Chiffrement de la clé avec le mot de passe ---------- */
+const enB64 = octets => {
+  let s = '';
+  const t = new Uint8Array(octets);
+  for (let i = 0; i < t.length; i += 0x8000) s += String.fromCharCode(...t.subarray(i, i + 0x8000));
+  return btoa(s);
+};
+const deB64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+
+async function deriver(mdp, sel) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(mdp), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: sel, iterations: 600000, hash: 'SHA-256' },
+    base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+
+/* ---------- API GitHub ---------- */
+async function api(chemin, options = {}) {
+  const reponse = await fetch(`https://api.github.com/repos/${DEPOT}/${chemin}`, {
+    method: options.method || 'GET',
+    cache: 'no-store',
+    headers: {
+      Authorization: `Bearer ${jeton}`,
+      Accept: options.brut ? 'application/vnd.github.raw+json' : 'application/vnd.github+json'
+    },
+    body: options.body ? JSON.stringify(options.body) : undefined
+  });
+  if (!reponse.ok) {
+    const detail = await reponse.json().catch(() => ({}));
+    const aide = {
+      401: 'Clé GitHub refusée (expirée ou mal copiée).',
+      403: "La clé n'a pas la permission « Contents : Read and write ».",
+      404: "Dépôt introuvable : vérifie que la clé donne accès à ou-etudier-mons."
+    }[reponse.status];
+    const e = new Error(aide || `GitHub ${reponse.status} : ${detail.message || 'erreur'}`);
+    e.status = reponse.status;
+    throw e;
+  }
+  return options.brut ? reponse.text() : reponse.json();
+}
+
+async function lireDepot() {
+  const ref = await api(`git/ref/heads/${BRANCHE}`);
+  const sha = ref.object.sha;
+  const texte = await api(`contents/data/lieux.json?ref=${sha}`, { brut: true });
+  return { sha, texte, lieux: JSON.parse(texte) };
+}
+
+/* Un seul commit avec le JSON, les photos et les suppressions.
+   "transformer" repart toujours de la dernière version en ligne. */
+async function publierCommit(texteCommit, transformer, essai = 1) {
+  const etat = await lireDepot();
+  const commit = await api(`git/commits/${etat.sha}`);
+  const arbre = await api(`git/trees/${commit.tree.sha}?recursive=1`);
+  const existants = new Set(arbre.tree.map(f => f.path));
+  const { liste, fichiers = [], supprimer = [] } = transformer(etat.lieux, existants);
+
+  const entrees = [{
+    path: 'data/lieux.json', mode: '100644', type: 'blob',
+    content: JSON.stringify(liste, null, 2) + (etat.texte.endsWith('\n') ? '\n' : '')
+  }];
+  for (const f of fichiers) {
+    const blob = await api('git/blobs', { method: 'POST', body: { content: f.base64, encoding: 'base64' } });
+    entrees.push({ path: f.path, mode: '100644', type: 'blob', sha: blob.sha });
+  }
+  for (const path of supprimer) {
+    if (existants.has(path)) entrees.push({ path, mode: '100644', type: 'blob', sha: null });
+  }
+
+  const nouvelArbre = await api('git/trees', { method: 'POST', body: { base_tree: commit.tree.sha, tree: entrees } });
+  const nouveau = await api('git/commits', { method: 'POST', body: { message: texteCommit, tree: nouvelArbre.sha, parents: [etat.sha] } });
+  try {
+    await api(`git/refs/heads/${BRANCHE}`, { method: 'PATCH', body: { sha: nouveau.sha } });
+  } catch (e) {
+    // Le robot SEO a pu publier entre-temps : on recommence sur la nouvelle version
+    if (e.status === 422 && essai < 3) return publierCommit(texteCommit, transformer, essai + 1);
+    throw e;
+  }
+  lieux = liste;
+}
+
+/* ---------- Liste ---------- */
+function slugify(s) {
+  return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+function afficherListe() {
+  $('compte').textContent = `${lieux.length} lieux`;
+  $('lieux').replaceChildren(...[...lieux].sort((a, b) => a.nom.localeCompare(b.nom, 'fr')).map(l => {
+    const li = document.createElement('li');
+    const nom = document.createElement('span');
+    nom.textContent = l.nom + (l.lat == null ? ' (pas sur la carte)' : '');
+    const bouton = document.createElement('button');
+    bouton.type = 'button';
+    bouton.textContent = 'Modifier';
+    bouton.onclick = () => ouvrirFiche(l);
+    li.append(nom, bouton);
+    return li;
+  }));
+}
+
+/* ---------- Formulaire ---------- */
+for (const select of document.querySelectorAll('.etat')) {
+  for (const [valeur, texte] of [['', '?'], ['oui', 'Oui'], ['non', 'Non']]) select.add(new Option(texte, valeur));
+}
+const lireEtat = id => ({ oui: true, non: false }[$(id).value] ?? null);
+const ecrireEtat = (id, v) => $(id).value = v === true ? 'oui' : v === false ? 'non' : '';
+
+const champs = {};
+for (const jour of JOURS) {
+  const bloc = document.createElement('div');
+  bloc.className = 'jour';
+  const titre = document.createElement('label');
+  const ouvert = document.createElement('input');
+  ouvert.type = 'checkbox';
+  titre.append(ouvert, jour[0].toUpperCase() + jour.slice(1) + ' : ouvert');
+  const heures = document.createElement('div');
+  heures.className = 'heures';
+  const paire = texte => {
+    const span = document.createElement('span');
+    const a = document.createElement('input'), b = document.createElement('input');
+    a.type = b.type = 'time';
+    a.setAttribute('aria-label', `${jour}, ${texte}, début`);
+    b.setAttribute('aria-label', `${jour}, ${texte}, fin`);
+    span.append(`${texte} `, a, ' – ', b);
+    heures.append(span);
+    return [a, b];
+  };
+  const [de, a] = paire('de');
+  const [pde, pa] = paire('pause');
+  champs[jour] = { ouvert, heures, de, a, pde, pa };
+  ouvert.onchange = () => heures.hidden = !ouvert.checked;
+  bloc.append(titre, heures);
+  $('jours').append(bloc);
+}
+function remplirJour(jour, plage, pause) {
+  const c = champs[jour];
+  c.ouvert.checked = !!plage;
+  c.heures.hidden = !plage;
+  [c.de.value, c.a.value] = plage || ['', ''];
+  [c.pde.value, c.pa.value] = pause || ['', ''];
+}
+$('copier').onclick = () => {
+  const l = champs.lundi;
+  for (const jour of JOURS.slice(1, 5)) {
+    remplirJour(jour, l.ouvert.checked ? [l.de.value, l.a.value] : null, [l.pde.value, l.pa.value]);
+  }
+  modifie = true;
+};
+$('inconnus').onchange = () => $('horaires').hidden = $('inconnus').checked;
+
+/* ---------- Carte ---------- */
+function preparerCarte() {
+  if (carte) return;
+  carte = L.map('plan').setView([50.4565, 3.953], 14);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19, attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(carte);
+  carte.on('click', e => { placer(e.latlng.lat, e.latlng.lng); modifie = true; });
+}
+function placer(lat, lng, ecrire = true) {
+  if (!marqueur) {
+    marqueur = L.marker([lat, lng], {
+      draggable: true,
+      icon: L.divIcon({ className: '', iconSize: [22, 22], iconAnchor: [11, 11],
+        html: '<div style="width:22px;height:22px;border-radius:50%;background:#2779a7;border:3px solid #fff;box-shadow:0 0 4px #0006"></div>' })
+    }).addTo(carte);
+    marqueur.on('dragend', () => { const p = marqueur.getLatLng(); placer(p.lat, p.lng); modifie = true; });
+  }
+  marqueur.setLatLng([lat, lng]);
+  if (ecrire) $('coords').value = `${lat.toFixed(7)}, ${lng.toFixed(7)}`;
+}
+function retirerMarqueur() { marqueur?.remove(); marqueur = null; }
+
+function lireCoords() {
+  const texte = $('coords').value.trim();
+  if (!texte) return [null, null];
+  const m = texte.match(/^\(?\s*(-?\d+(?:\.\d+)?)\s*[,; ]\s*(-?\d+(?:\.\d+)?)\s*\)?$/);
+  if (!m || Math.abs(+m[1]) > 90 || Math.abs(+m[2]) > 180) throw new Error('Coordonnées illisibles (exemple : 50.4542, 3.9523).');
+  return [+m[1], +m[2]];
+}
+$('coords').onchange = () => {
+  try {
+    const [lat, lng] = lireCoords();
+    if (lat == null) return retirerMarqueur();
+    placer(lat, lng, false);
+    carte.setView([lat, lng], 17);
+  } catch (e) { message(e.message, true); }
+};
+$('localiser').onclick = async () => {
+  const adresse = $('adresse').value.trim();
+  if (!adresse) return message("Écris d'abord l'adresse.", true);
+  try {
+    const r = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=be&q=' + encodeURIComponent(adresse));
+    if (!r.ok) throw new Error();
+    const [res] = await r.json();
+    if (!res) return message('Adresse introuvable : clique directement sur la carte.', true);
+    placer(+res.lat, +res.lon);
+    carte.setView([+res.lat, +res.lon], 17);
+    modifie = true;
+    message('Point placé. Vérifie qu\'il est au bon endroit.');
+  } catch { message('La recherche a échoué : clique directement sur la carte.', true); }
+};
+
+/* ---------- Photo ---------- */
+function redimensionner(image, largeur, hauteur, qualite) {
+  // recadrage centré, comme outils/optimiser-images.py
+  const echelle = Math.max(largeur / image.width, hauteur / image.height);
+  const sw = largeur / echelle, sh = hauteur / echelle;
+  const toile = document.createElement('canvas');
+  toile.width = largeur;
+  toile.height = hauteur;
+  const ctx = toile.getContext('2d');
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(image, (image.width - sw) / 2, (image.height - sh) / 2, sw, sh, 0, 0, largeur, hauteur);
+  return new Promise((ok, non) => toile.toBlob(async blob => {
+    if (blob?.type !== 'image/webp') return non(new Error('Ce navigateur ne sait pas créer des images WebP (cas de Safari/iPhone). Ajoute la photo depuis Chrome ou Firefox sur ordinateur ou Android.'));
+    ok(enB64(await blob.arrayBuffer()));
+  }, 'image/webp', qualite));
+}
+async function preparerPhoto(fichier) {
+  const image = await createImageBitmap(fichier, { imageOrientation: 'from-image' })
+    .catch(() => { throw new Error('Photo illisible : utilise un JPG, PNG ou WebP (pas HEIC).'); });
+  let largeur = Math.min(2400, image.width), hauteur = Math.round(largeur * 3 / 8);
+  if (hauteur > image.height) { hauteur = image.height; largeur = Math.round(hauteur * 8 / 3); }
+  return {
+    vignette: await redimensionner(image, 160, 160, 0.75),
+    banniere: await redimensionner(image, largeur, hauteur, 0.85)
+  };
+}
+
+/* ---------- Ouvrir / publier / supprimer ---------- */
+function ouvrirFiche(lieu) {
+  edition = lieu ? lieu.id : null;
+  $('fiche').reset();
+  ecran('fiche');
+  preparerCarte();
+  carte.invalidateSize();
+  retirerMarqueur();
+  const l = lieu || {};
+  $('titre-fiche').textContent = lieu ? 'Modifier le lieu' : 'Nouveau lieu';
+  $('nom').value = l.nom || '';
+  $('type').value = l.type || 'bibliotheque';
+  $('adresse').value = l.adresse || '';
+  $('coords').value = l.lat != null ? `${l.lat}, ${l.lng}` : '';
+  if (l.lat != null) { placer(l.lat, l.lng, false); carte.setView([l.lat, l.lng], 17); }
+  else carte.setView([50.4565, 3.953], 14);
+  for (const c of ['wifi', 'prises', 'calme']) ecrireEtat(c, l[c]);
+  $('umons').checked = l.umons === true;
+  $('acces').value = l.acces || '';
+  $('remarque').value = l.remarque || '';
+  $('source').value = l.source || '';
+  const d = new Date();
+  $('verifie').value = lieu ? l.verifie_le || ''
+    : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  $('inconnus').checked = !!lieu && !l.horaires;
+  $('horaires').hidden = $('inconnus').checked;
+  for (const j of JOURS) remplirJour(j, l.horaires?.[j], l.pauses?.[j]);
+  $('photo-info').textContent = l.photo ? `Photo actuelle : ${l.photo}. Choisis-en une autre pour la remplacer.` : 'Pas de photo pour le moment.';
+  $('supprimer').hidden = !lieu;
+  modifie = false;
+}
+
+function lireFiche() {
+  const [lat, lng] = lireCoords();
+  let horaires = null, pauses = null;
+  if (!$('inconnus').checked) {
+    horaires = {};
+    for (const j of JOURS) {
+      const c = champs[j];
+      horaires[j] = null;
+      if (!c.ouvert.checked) continue;
+      if (!c.de.value || !c.a.value || c.de.value >= c.a.value) throw new Error(`Vérifie les heures du ${j}.`);
+      horaires[j] = [c.de.value, c.a.value];
+      if (c.pde.value || c.pa.value) {
+        if (!(c.de.value <= c.pde.value && c.pde.value < c.pa.value && c.pa.value <= c.a.value)) throw new Error(`Vérifie la pause du ${j}.`);
+        (pauses ||= {})[j] = [c.pde.value, c.pa.value];
+      }
+    }
+    if (JOURS.every(j => !horaires[j])) throw new Error('Aucun jour ouvert : coche « Horaires inconnus » si tu ne les connais pas.');
+  }
+  const texte = id => $(id).value.trim() || null;
+  const lieu = {
+    nom: $('nom').value.trim(), type: $('type').value, adresse: $('adresse').value.trim(),
+    lat, lng, calme: lireEtat('calme'), prises: lireEtat('prises'), wifi: lireEtat('wifi'),
+    umons: $('umons').checked, acces: texte('acces') || 'À vérifier', horaires,
+    verifie_le: texte('verifie'), source: texte('source'), remarque: texte('remarque')
+  };
+  return { lieu, pauses };
+}
+
+function occuper(oui) {
+  for (const b of $('fiche').querySelectorAll('button')) b.disabled = oui;
+}
+const SUCCES = 'Publié ! Le site sera à jour dans 1 à 3 minutes.';
+
+$('fiche').onsubmit = async e => {
+  e.preventDefault();
+  occuper(true);
+  try {
+    const { lieu, pauses } = lireFiche();
+    const slug = slugify(lieu.nom);
+    if (!slug) throw new Error('Le nom doit contenir des lettres ou des chiffres.');
+    if (lieu.lat == null && !confirm("Ce lieu n'a pas de position : il apparaîtra dans la liste mais pas sur la carte. Publier quand même ?")) return;
+    const fichier = $('photo').files[0];
+    message(fichier ? 'Préparation de la photo et publication…' : 'Publication…');
+    const photo = fichier ? await preparerPhoto(fichier) : null;
+
+    await publierCommit(`${edition == null ? 'Ajout' : 'Modification'} : ${lieu.nom}`, (liste, existants) => {
+      const ancien = liste.find(l => l.id === edition);
+      if (edition != null && !ancien) throw new Error("Ce lieu n'existe plus en ligne.");
+      if (liste.some(l => l !== ancien && slugify(l.nom) === slug)) throw new Error('Un lieu porte déjà ce nom.');
+
+      // on garde les champs que ce formulaire ne gère pas (ex. quartier)
+      const final = { id: ancien?.id ?? Math.max(0, ...liste.map(l => l.id)) + 1, ...ancien, ...lieu };
+      final.photo = ancien?.photo ?? null;
+      delete final.pauses;
+      if (pauses) final.pauses = pauses;
+
+      const fichiers = [];
+      if (photo) {
+        let base = slug, n = 2;
+        const prise = b => liste.some(l => l !== ancien && l.photo === `${b}.webp`);
+        while (prise(base)) base = `${slug}-${n++}`;
+        final.photo = `${base}.webp`;
+        fichiers.push({ path: `images/lieux/${base}.webp`, base64: photo.vignette },
+                      { path: `images/lieux/${base}-banniere.webp`, base64: photo.banniere });
+      }
+      const supprimer = ancien && slugify(ancien.nom) !== slug ? [`lieux/${slugify(ancien.nom)}.html`] : [];
+      return { liste: ancien ? liste.map(l => l === ancien ? final : l) : [...liste, final], fichiers, supprimer };
+    });
+
+    modifie = false;
+    afficherListe();
+    ecran('accueil');
+    message(SUCCES);
+  } catch (err) {
+    message(err.message, true);
+  } finally {
+    occuper(false);
+  }
+};
+
+$('supprimer').onclick = async () => {
+  const lieu = lieux.find(l => l.id === edition);
+  if (!confirm(`Supprimer définitivement « ${lieu.nom} » du site ?`)) return;
+  occuper(true);
+  try {
+    await publierCommit(`Suppression : ${lieu.nom}`, liste => {
+      const cible = liste.find(l => l.id === lieu.id);
+      if (!cible) throw new Error("Ce lieu n'existe plus en ligne.");
+      return { liste: liste.filter(l => l !== cible), supprimer: [`lieux/${slugify(cible.nom)}.html`] };
+    });
+    modifie = false;
+    afficherListe();
+    ecran('accueil');
+    message(SUCCES);
+  } catch (err) {
+    message(err.message, true);
+  } finally {
+    occuper(false);
+  }
+};
+
+$('fiche').oninput = () => modifie = true;
+$('annuler').onclick = () => {
+  if (modifie && !confirm('Abandonner tes changements ?')) return;
+  modifie = false;
+  ecran('accueil');
+};
+$('nouveau').onclick = () => ouvrirFiche(null);
+addEventListener('beforeunload', e => { if (modifie) e.preventDefault(); });
+
+/* ---------- Connexion ---------- */
+async function entrer() {
+  lieux = (await lireDepot()).lieux;
+  $('message').hidden = true;
+  afficherListe();
+  ecran('accueil');
+}
+$('config').onsubmit = async e => {
+  e.preventDefault();
+  try {
+    jeton = $('config-cle').value.trim();
+    message('Vérification de la clé…');
+    await lireDepot();
+    const sel = crypto.getRandomValues(new Uint8Array(16));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const cle = await deriver($('config-mdp').value, sel);
+    const donnees = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, cle, new TextEncoder().encode(jeton));
+    localStorage.setItem(CLE_STOCKAGE, JSON.stringify({ sel: enB64(sel), iv: enB64(iv), donnees: enB64(donnees) }));
+    $('config').reset();
+    await entrer();
+  } catch (err) {
+    jeton = null;
+    message(err.message, true);
+  }
+};
+$('connexion').onsubmit = async e => {
+  e.preventDefault();
+  try {
+    const s = JSON.parse(localStorage.getItem(CLE_STOCKAGE));
+    const cle = await deriver($('mdp').value, deB64(s.sel));
+    const clair = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: deB64(s.iv) }, cle, deB64(s.donnees))
+      .catch(() => { throw new Error('Mot de passe incorrect.'); });
+    jeton = new TextDecoder().decode(clair);
+    $('connexion').reset();
+    await entrer();
+  } catch (err) {
+    jeton = null;
+    message(err.message, true);
+  }
+};
+$('oublier').onclick = () => {
+  if (!confirm('Effacer la clé enregistrée sur cet appareil ?')) return;
+  localStorage.removeItem(CLE_STOCKAGE);
+  $('message').hidden = true;
+  ecran('config');
+};
+$('verrouiller').onclick = () => {
+  if (modifie && !confirm('Abandonner tes changements ?')) return;
+  modifie = false;
+  location.reload();
+};
+
+ecran(localStorage.getItem(CLE_STOCKAGE) ? 'connexion' : 'config');
+})();
+</script>
+</body>
+</html>
