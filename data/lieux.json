@@ -691,5 +691,46 @@
     "source": "https://www.facebook.com/lepaddingtoncafe/",
     "remarque": "Salon de thé",
     "photo": null
+  },
+  {
+    "id": 20,
+    "nom": "Cats & Chill",
+    "type": "cafe-coworking",
+    "adresse": "Rue de Houdain 3, 7000 Mons",
+    "lat": 50.452247890436176,
+    "lng": 3.953792402774038,
+    "calme": true,
+    "prises": true,
+    "wifi": true,
+    "umons": false,
+    "acces": "Accès étage 5€",
+    "horaires": {
+      "lundi": null,
+      "mardi": null,
+      "mercredi": [
+        "11:00",
+        "20:00"
+      ],
+      "jeudi": [
+        "11:00",
+        "20:00"
+      ],
+      "vendredi": [
+        "11:00",
+        "20:00"
+      ],
+      "samedi": [
+        "13:00",
+        "20:00"
+      ],
+      "dimanche": [
+        "13:00",
+        "20:00"
+      ]
+    },
+    "verifie_le": "2026-12-28",
+    "source": null,
+    "remarque": "Compagnie libre mais apaisante des chats\nMise à disposition de jouets pour les chats\n5 surfaces de travail (coworking, art)\nEspace bibliothèque\nBar au RDC",
+    "photo": null
   }
 ]
