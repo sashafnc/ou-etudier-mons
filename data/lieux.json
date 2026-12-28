@@ -10,6 +10,9 @@
     "prises": true,
     "wifi": true,
     "umons": true,
+    "cafe": false,
+    "cafe_coworking": false,
+    "cafe_librairie": false,
     "acces": "UMONS et étudiants du supérieur FWB (gratuit), autres : inscription payante",
     "horaires": {
       "lundi": [
@@ -51,6 +54,9 @@
     "prises": true,
     "wifi": true,
     "umons": true,
+    "cafe": false,
+    "cafe_coworking": false,
+    "cafe_librairie": false,
     "acces": "Étudiants et lecteurs selon les conditions de la bibliothèque UMONS",
     "horaires": {
       "lundi": [
@@ -92,6 +98,9 @@
     "prises": true,
     "wifi": true,
     "umons": true,
+    "cafe": false,
+    "cafe_coworking": false,
+    "cafe_librairie": false,
     "acces": "étudiants / public selon règlement",
     "horaires": {
       "lundi": [
@@ -133,6 +142,9 @@
     "prises": false,
     "wifi": false,
     "umons": false,
+    "cafe": false,
+    "cafe_coworking": false,
+    "cafe_librairie": false,
     "acces": "bibliothèque communale",
     "horaires": {
       "lundi": null,
@@ -171,6 +183,9 @@
     "prises": true,
     "wifi": true,
     "umons": true,
+    "cafe": false,
+    "cafe_coworking": false,
+    "cafe_librairie": false,
     "acces": "Carte étudiante / lecteur ; lundi et vendredi sur rendez-vous",
     "horaires": {
       "lundi": null,
@@ -206,6 +221,9 @@
     "prises": true,
     "wifi": true,
     "umons": false,
+    "cafe": false,
+    "cafe_coworking": false,
+    "cafe_librairie": false,
     "acces": "Accès réservé à la communauté HELHa (étudiants, enseignants et personnel)",
     "horaires": null,
     "photo": "centres-de-documentation-ludotheques-helha.webp",
@@ -224,6 +242,9 @@
     "prises": null,
     "wifi": null,
     "umons": false,
+    "cafe": false,
+    "cafe_coworking": false,
+    "cafe_librairie": false,
     "acces": "Carte d'accès UCLouvain",
     "horaires": {
       "lundi": [
@@ -268,6 +289,9 @@
     "prises": null,
     "wifi": null,
     "umons": false,
+    "cafe": false,
+    "cafe_coworking": false,
+    "cafe_librairie": false,
     "acces": "Inscription gratuite au réseau DOCPRO ; carte d'étudiant ou carte d'identité requise pour s'inscrire",
     "horaires": null,
     "photo": "bibliotheque-heph-condorcet.webp",
@@ -286,6 +310,9 @@
     "prises": null,
     "wifi": null,
     "umons": false,
+    "cafe": false,
+    "cafe_coworking": false,
+    "cafe_librairie": false,
     "acces": "Étudiants et membres du personnel du Pôle hainuyer ; inscription et prêt gratuits",
     "horaires": {
       "lundi": [
@@ -345,6 +372,9 @@
     "prises": null,
     "wifi": null,
     "umons": false,
+    "cafe": false,
+    "cafe_coworking": false,
+    "cafe_librairie": false,
     "acces": "Étudiants et membres du personnel du Pôle hainuyer ; inscription et prêt gratuits",
     "horaires": {
       "lundi": [
@@ -401,6 +431,9 @@
     "prises": null,
     "wifi": null,
     "umons": false,
+    "cafe": false,
+    "cafe_coworking": false,
+    "cafe_librairie": false,
     "acces": "Élèves et membres du personnel du Pôle hainuyer ; inscription et prêt gratuits",
     "horaires": {
       "lundi": [
@@ -460,6 +493,9 @@
     "prises": null,
     "wifi": null,
     "umons": false,
+    "cafe": false,
+    "cafe_coworking": false,
+    "cafe_librairie": false,
     "acces": "Bibliothèque du réseau de lecture publique montois",
     "horaires": {
       "lundi": null,
@@ -498,6 +534,9 @@
     "prises": null,
     "wifi": null,
     "umons": false,
+    "cafe": false,
+    "cafe_coworking": false,
+    "cafe_librairie": false,
     "acces": "bibliothèque de quartier",
     "horaires": {
       "lundi": null,
@@ -530,6 +569,9 @@
     "prises": null,
     "wifi": null,
     "umons": false,
+    "cafe": false,
+    "cafe_coworking": false,
+    "cafe_librairie": false,
     "acces": "Accès libre jeudi et vendredi ; mardi et mercredi sur rendez-vous",
     "horaires": {
       "lundi": null,
@@ -568,6 +610,9 @@
     "prises": null,
     "wifi": true,
     "umons": false,
+    "cafe": true,
+    "cafe_coworking": false,
+    "cafe_librairie": false,
     "acces": "Accès PMR",
     "horaires": {
       "lundi": [
@@ -602,7 +647,7 @@
     "verifie_le": "2026-12-28",
     "source": "https://www.visitmons.be/fr/restaurants/texas-coffee-house-339727",
     "remarque": "Calme généralement correct en semaine hors heure de pointe, plus bruyant le week-end",
-    "photo": null
+    "photo": "texas-coffee-house-mons.webp"
   },
   {
     "id": 18,
@@ -615,6 +660,9 @@
     "prises": null,
     "wifi": true,
     "umons": false,
+    "cafe": true,
+    "cafe_coworking": false,
+    "cafe_librairie": false,
     "acces": "À vérifier",
     "horaires": {
       "lundi": [
@@ -649,7 +697,7 @@
     "verifie_le": "2026-12-28",
     "source": "https://www.facebook.com/FiveSensesMons/",
     "remarque": "Bar à café, bubble tea, snacks et pauses sucrées.\n\nBLOCUS NIGHTS : 19h à 23h\n21/12 -> 23/12\n27/12 -> 30/12\n2/01 -> 3/01",
-    "photo": null
+    "photo": "five-senses-mons.webp"
   },
   {
     "id": 19,
@@ -662,6 +710,9 @@
     "prises": null,
     "wifi": null,
     "umons": false,
+    "cafe": true,
+    "cafe_coworking": false,
+    "cafe_librairie": false,
     "acces": "À vérifier",
     "horaires": {
       "lundi": [
@@ -690,7 +741,7 @@
     "verifie_le": "2026-12-28",
     "source": "https://www.facebook.com/lepaddingtoncafe/",
     "remarque": "Salon de thé",
-    "photo": null
+    "photo": "le-paddington-mons.webp"
   },
   {
     "id": 20,
@@ -703,6 +754,9 @@
     "prises": true,
     "wifi": true,
     "umons": false,
+    "cafe": true,
+    "cafe_coworking": true,
+    "cafe_librairie": true,
     "acces": "Accès étage 5€",
     "horaires": {
       "lundi": null,
@@ -731,6 +785,6 @@
     "verifie_le": "2026-12-28",
     "source": null,
     "remarque": "Compagnie libre mais apaisante des chats\nMise à disposition de jouets pour les chats\n5 surfaces de travail (coworking, art)\nEspace bibliothèque\nBar au RDC",
-    "photo": null
+    "photo": "cats-and-chill-mons.webp"
   }
 ]
